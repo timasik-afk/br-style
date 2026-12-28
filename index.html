@@ -2084,18 +2084,20 @@ const INSTALL_GUIDES = [
     steps: [
       {
         title: "Выберите браузер",
-        text: "Нужен браузер с расширениями: Firefox, Lemur или Kiwi. Kiwi больше не обновляется, поэтому для новой установки берите Firefox или Lemur.",
+        text: "Нужен браузер с расширениями: Edge, Яндекс Браузер, Firefox или Lemur. Обычный Chrome на Android расширения не поддерживает. Kiwi тоже подойдёт, если уже стоит, но он больше не обновляется.",
         links: [
+          ["Edge", "https://play.google.com/store/apps/details?id=com.microsoft.emmx"],
+          ["Яндекс Браузер", "https://play.google.com/store/apps/details?id=com.yandex.browser"],
           ["Firefox", "https://play.google.com/store/apps/details?id=org.mozilla.firefox"],
           ["Lemur", "https://play.google.com/store/apps/details?id=com.lemurbrowser.exts"]
         ]
       },
       {
         title: "Поставьте Tampermonkey",
-        text: "Откройте ссылку в выбранном браузере. Если в Lemur или Kiwi скрипт потом не запускается, включите режим разработчика на странице расширений.",
+        text: "В Edge откройте меню, «Расширения» и нажмите «Получить» рядом с Tampermonkey. В остальных браузерах откройте в них ссылку ниже. Если скрипт потом не запускается, включите режим разработчика на странице расширений, в Firefox это не нужно.",
         links: [
           ["Для Firefox", "https://addons.mozilla.org/android/addon/tampermonkey/"],
-          ["Для Lemur и Kiwi", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"]
+          ["Для Яндекса, Lemur и Kiwi", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"]
         ]
       },
       {
