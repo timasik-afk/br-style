@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BR Style — расширение для форума Black Russia</title>
+<meta name="description" content="Скрипт для Tampermonkey: темы и обои для форума Black Russia, шаблоны ответов для КФ и лидеров, общий чат. Установка на ПК и Android.">
+<meta name="theme-color" content="#0b0d14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="BR Style — расширение для форума Black Russia">
+<meta property="og:description" content="Темы и обои, шаблоны для КФ и лидеров, общий чат. Ставится через Tampermonkey на ПК и Android.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e11d48'/%3E%3Cpath d='M10 7v18M10 8h7a4 4 0 0 1 0 8h-7m0 0h8a4.5 4.5 0 0 1 0 9h-8' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0d14;
+  --bg-raised: #111318;
+  --card: #151821;
+  --card-soft: #1b1f2a;
+  --line: rgba(255, 255, 255, 0.09);
+  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --text: #f3f4f7;
+  --muted: #a7adbb;
+  --red: #e11d48;
+  --red-hover: #c81840;
+  --rose: #fb7185;
+  --ok: #6fcf97;
+  --wait: #e5b567;
+  --r-xl: 28px;
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --gutter: max(20px, calc((100vw - 1200px) / 2));
+  --header: 68px;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 Manrope, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: var(--r-md);
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-80px);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.section {
+  padding: clamp(56px, 8vw, 112px) var(--gutter);
+}
+
+.section-raised {
+  background: var(--bg-raised);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.section-head p {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button-main {
+  background: var(--red);
+  color: #fff;
+}
+
+.button-main:hover {
+  background: var(--red-hover);
+}
+
+.button-quiet {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.button-quiet:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.button-small {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--r-md);
+  font-size: 15px;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: var(--r-sm);
+  background: rgba(251, 113, 133, 0.14);
+  color: var(--rose);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 13, 20, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.menu-button {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-button path {
+  transition: transform 0.2s;
+  transform-origin: center;
+}
+
+.menu-button[aria-expanded="true"] path:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] path:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 96px);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4.7vw, 60px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.hero-text {
+  max-width: 46ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo {
+  --accent: #e11d48;
+  --accent-ink: #fff;
+  --sky-top: #14070d;
+  --sky-low: #5d1428;
+  --far: #35101c;
+  --near: #14080d;
+  --blur: 10px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(var(--sky-top), var(--sky-low) 78%);
+  box-shadow: 0 0 0 1px var(--line), var(--shine), 0 32px 64px -32px #000;
+}
+
+.scene, .particles {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene .far {
+  fill: var(--far);
+}
+
+.scene .near {
+  fill: var(--near);
+}
+
+.scene .lamp {
+  fill: #ffd9a0;
+}
+
+.scene .moon {
+  fill: #fff3e3;
+}
+
+.scene .road {
+  fill: #08090d;
+}
+
+.scene .mark {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.surface {
+  border-radius: var(--r-md);
+  background: rgba(10, 12, 18, 0.66);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+}
+
+.forum-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.forum-bar b {
+  color: var(--accent-text, var(--accent));
+}
+
+.forum-bar span {
+  color: #c3c7d1;
+}
+
+.forum-bar span:last-child {
+  margin-left: auto;
+}
+
+.threads {
+  padding: 4px 14px;
+}
+
+.threads li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+}
+
+.threads li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.threads p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.threads small {
+  display: block;
+  color: #b4b9c6;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.state {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.state-ok {
+  color: var(--ok);
+}
+
+.state-wait {
+  color: var(--wait);
+}
+
+.state-closed {
+  color: #b4b9c6;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(48px, 7vw, 104px);
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: rgba(13, 15, 22, 0.9);
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel-title output {
+  color: var(--accent-text, var(--accent));
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.swatch {
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-sm);
+  background: linear-gradient(145deg, var(--a) 0 46%, var(--b) 47%);
+  transition: box-shadow 0.2s;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #0d0f16, 0 0 0 4px var(--text);
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 12px;
+  color: #c3c7d1;
+  font-size: 14px;
+}
+
+.control output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.control input {
+  width: 100%;
+  height: 44px;
+  margin: -8px 0;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.control .choice {
+  grid-column: 2 / -1;
+}
+
+.choice {
+  display: flex;
+  gap: 4px;
+}
+
+.choice button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  color: #c3c7d1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.choice button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.tab-panel {
+  animation: appear 0.35s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shine);
+}
+
+.tile p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tile:first-child {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 26px;
+}
+
+.tile:first-child h3 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+
+.tile:nth-child(n + 6) {
+  grid-column: span 2;
+}
+
+.visual {
+  flex: 1;
+  display: flex;
+  min-height: 210px;
+  margin-top: 24px;
+}
+
+.screens {
+  align-items: end;
+  gap: 14px;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  height: 210px;
+  border-radius: var(--r-md);
+  background: linear-gradient(#14070d, #7a1a35);
+  --far: #42131f;
+  --near: #16080d;
+}
+
+.screen-phone {
+  flex: 0 0 104px;
+  border-radius: 16px;
+  background: linear-gradient(#0a1420, #27566e);
+  --far: #17384a;
+  --near: #08131b;
+}
+
+.screen span {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.reply {
+  flex-direction: column;
+  justify-content: end;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.reply-text {
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--card-soft);
+}
+
+.reply-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reply-row span {
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--card-soft);
+  font-weight: 600;
+}
+
+.reply-row .state-ok {
+  background: rgba(111, 207, 151, 0.12);
+}
+
+.reply-row .state-no {
+  background: rgba(251, 113, 133, 0.12);
+  color: var(--rose);
+}
+
+.timer {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.timer i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--wait) 68%, var(--card-soft) 68%);
+}
+
+.chat {
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.chat p {
+  max-width: 84%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.chat b {
+  display: block;
+  color: var(--rose);
+  font-size: 13px;
+}
+
+.chat .mine {
+  align-self: end;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--red);
+}
+
+.install {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  counter-reset: step;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shine);
+}
+
+.install li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 28px 24px;
+  counter-increment: step;
+}
+
+.install li + li {
+  border-left: 1px solid var(--line);
+}
+
+.install li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  background: rgba(251, 113, 133, 0.14);
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.install p {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: auto;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--rose);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration-color: rgba(251, 113, 133, 0.4);
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+
+.script {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shine);
+}
+
+.script-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.script h3 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+.script > p {
+  margin: 12px 0 16px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tags li::before {
+  content: "#";
+  color: var(--rose);
+}
+
+.script .button {
+  margin-top: auto;
+}
+
+.script-soon {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: none;
+  box-shadow: none;
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.faq > div > p {
+  margin: 12px 0 8px;
+  color: var(--muted);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 6px 0 0;
+  border: solid var(--rose);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.faq details[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.answer {
+  max-width: 66ch;
+  padding-bottom: 22px;
+  color: var(--muted);
+}
+
+.answer p + p {
+  margin-top: 10px;
+}
+
+.footer {
+  padding: 48px var(--gutter) max(40px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.footer-row > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer .links {
+  gap: 0 24px;
+  margin: 0;
+}
+
+.footer .link {
+  color: var(--text);
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+
+.disclaimer {
+  max-width: 76ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.js .reveal.shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1060px) {
+  .header .button {
+    margin-left: auto;
+  }
+
+  .menu-button {
+    display: grid;
+    margin-left: -8px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    padding: 12px var(--gutter) 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    min-height: 48px;
+    padding: 0;
+    color: var(--text);
+    font-size: 17px;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile:nth-child(n + 6) {
+    grid-column: span 1;
+  }
+
+  .install {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .install li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .install li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero, .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 16px;
+    --header: 62px;
+  }
+
+  .header-row {
+    gap: 12px;
+  }
+
+  .header .button {
+    padding: 8px 14px;
+  }
+
+  .menu-button {
+    margin-left: -4px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .demo {
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .control {
+    grid-template-columns: 64px minmax(0, 1fr) 42px;
+    gap: 8px;
+  }
+
+  .control .choice {
+    grid-column: 1 / -1;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .bento, .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento {
+    gap: 10px;
+  }
+
+  .tile {
+    padding: 18px;
+  }
+
+  .tile:first-child, .tile:nth-child(n + 6) {
+    grid-column: auto;
+  }
+
+  .tile:first-child {
+    padding: 20px;
+  }
+
+  .install li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 22px 18px;
+  }
+
+  .install li::before {
+    grid-row: span 3;
+    margin: 0;
+  }
+
+  .install li > * {
+    grid-column: 2;
+  }
+
+  .install li + li {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .install p {
+    margin-bottom: 4px;
+  }
+
+  .script {
+    padding: 22px;
+  }
+
+  .script .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand .badge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="header">
+  <div class="header-row">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e11d48"/><path d="M10 7v18M10 8h7a4 4 0 0 1 0 8h-7m0 0h8a4.5 4.5 0 0 1 0 9h-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>
+      <span>BR Style</span>
+      <span class="badge" data-version></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#features">Возможности</a>
+      <a href="#install">Установка</a>
+      <a href="#catalog">Каталог скриптов</a>
+      <a href="#faq">FAQ</a>
+      <a data-link="vkChat">Беседа ВК</a>
+    </nav>
+    <a class="button button-main button-small" data-link="install">Установить</a>
+    <button class="menu-button" id="menu-button" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14"/><path d="M3 14h14"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div>
+      <h1>Расширение для форума Black Russia</h1>
+      <p class="hero-text">Меняет оформление форума, добавляет инструменты для игроков, лидеров и КФ и общий чат прямо на странице. Ставится через Tampermonkey.</p>
+      <div class="hero-actions">
+        <a class="button button-main" data-link="install">Установить скрипт</a>
+        <a class="button button-quiet" href="#install">Как установить (ПК и Android)</a>
+      </div>
+      <p class="hero-note">Версия <span data-version></span>. Работает на ПК и телефоне.</p>
+      <noscript><p class="hero-note">Для просмотра сайта включите JavaScript.</p></noscript>
+    </div>
+
+    <div class="demo" id="demo" role="group" aria-label="Интерактивный пример оформления форума">
+      <svg class="scene" data-scene viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+      <div class="surface forum-bar"><b>Форум</b><span>Профиль</span><span>Темы</span><span>Пример</span></div>
+      <ul class="surface threads">
+        <li><span class="avatar" aria-hidden="true">Ж</span><p>Жалоба на игрока<small>Жалобы</small></p><span class="state state-wait">На рассмотрении</span></li>
+        <li><span class="avatar" aria-hidden="true">Б</span><p>Биография персонажа<small>РП-биографии</small></p><span class="state state-ok">Одобрено</span></li>
+        <li><span class="avatar" aria-hidden="true">С</span><p>РП-ситуация<small>РП-ситуации</small></p><span class="state state-closed">Закрыто</span></li>
+      </ul>
+      <div class="panel">
+        <div class="panel-title"><span>Тема оформления</span><output id="theme-name"></output></div>
+        <div class="swatches" id="swatches"></div>
+        <div class="control">
+          <label for="blur">Размытие</label>
+          <input id="blur" type="range" min="0" max="20" value="10">
+          <output id="blur-value" for="blur">10 px</output>
+        </div>
+        <div class="control">
+          <span id="particles-label">Частицы</span>
+          <div class="choice" id="particle-choice" role="group" aria-labelledby="particles-label"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-raised" id="features">
+    <div class="section-head reveal">
+      <div>
+        <h2>Что умеет BR Style</h2>
+        <p>Всё включается и настраивается в панели скрипта. Ненужное можно не трогать.</p>
+      </div>
+      <div class="tabs" id="feature-tabs" role="tablist" aria-label="Категории возможностей"></div>
+    </div>
+    <div class="reveal" id="feature-panels"></div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="section-head reveal">
+      <div>
+        <h2>Как установить</h2>
+        <p>Сначала ставите менеджер скриптов Tampermonkey, потом сам BR Style. Обновления приходят через Tampermonkey.</p>
+      </div>
+      <div class="tabs" id="install-tabs" role="tablist" aria-label="Устройство"></div>
+    </div>
+    <div class="reveal" id="install-panels"></div>
+  </section>
+
+  <section class="section section-raised" id="catalog">
+    <div class="section-head reveal">
+      <div>
+        <h2>Каталог скриптов</h2>
+        <p>Здесь собраны все мои скрипты для Tampermonkey.</p>
+      </div>
+    </div>
+    <div class="catalog reveal" id="script-list"></div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="reveal">
+      <h2>Частые вопросы</h2>
+      <p>Не нашли ответ? Напишите в беседу.</p>
+      <a class="link" data-link="vkChat">Открыть беседу ВК</a>
+    </div>
+    <div class="reveal" id="faq-list"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div><strong>BR Style</strong><span class="badge" data-version></span><span>Автор: <span data-author></span></span></div>
+    <div class="links">
+      <a class="link" data-link="greasyfork">GreasyFork</a>
+      <a class="link" data-link="vkAuthor">ВК автора</a>
+      <a class="link" data-link="vkChat">Беседа ВК</a>
+    </div>
+  </div>
+  <p class="disclaimer">BR Style — фанатский скрипт. Он не является официальным программным обеспечением проекта Black Russia и не связан с его администрацией.</p>
+</footer>
+
+<script>
+const SITE_CONFIG = {
+  version: "3.7.9",
+  author: "Maras",
+  links: {
+    install: "https://update.greasyfork.org/scripts/565549/%E2%9C%A8%20Black%20Russia%20Style%20Forum.user.js",
+    greasyfork: "https://greasyfork.org/scripts/565549",
+    vkAuthor: "https://vk.com/id573104804",
+    vkChat: "https://vk.me/join/5N6NcF1XdHLuW2jYXVkEa8CTvTjHgQUXd98="
+  },
+  scripts: [
+    {
+      visible: true,
+      name: "Black Russia Style Forum",
+      description: "Темы и обои, шаблоны ответов для КФ и лидеров, общий чат и магазин декора на форуме Black Russia.",
+      tags: ["форум", "оформление", "КФ", "чат"]
+    },
+    {
+      visible: false,
+      name: "Название нового скрипта",
+      version: "1.0.0",
+      description: "Одно-два предложения о том, что делает скрипт.",
+      tags: ["форум", "инструменты"],
+      url: "https://greasyfork.org/"
+    }
+  ],
+  comingSoon: {
+    visible: true,
+    title: "Скоро появятся новые проекты",
+    text: "Добавлю их сюда, когда будут готовы. Идеи можно присылать в беседу ВК.",
+    button: "Предложить идею"
+  },
+  faq: [
+    {
+      question: "Это безопасно? Скрипт видит мой пароль?",
+      answer: [
+        "Пароли и cookies скрипт не передаёт. Настройки хранятся локально, в вашем браузере.",
+        "В сеть уходит то, без чего не работают онлайн-функции: сообщения чата, загруженные скриншоты, облачная копия настроек, если вы её включили. Ещё мне приходят отчёты об ошибках и изменениях настроек с ником и ID на форуме."
+      ]
+    },
+    {
+      question: "Как перенести настройки между ПК и телефоном?",
+      answer: [
+        "Через облако: включите синхронизацию в панели скрипта на обоих устройствах и войдите на форум под одним аккаунтом.",
+        "Через файл: экспортируйте настройки на одном устройстве, перешлите файл себе и импортируйте на другом."
+      ]
+    },
+    {
+      question: "Форум подлагивает на телефоне. Что делать?",
+      answer: [
+        "Выключите размытие (Blur) в настройках оформления. Оно сильнее всего нагружает слабые телефоны.",
+        "Если не помогло, отключите частицы и живой градиент."
+      ]
+    },
+    {
+      question: "Где взять промокоды?",
+      answer: ["Промокоды выкладываю в беседе ВК."],
+      link: { label: "Открыть беседу", to: "vkChat" }
+    },
+    {
+      question: "Куда писать о багах?",
+      answer: ["В беседу ВК или мне в личные сообщения. Укажите устройство, браузер и версию скрипта и приложите скриншот."],
+      link: { label: "Написать автору", to: "vkAuthor" }
+    }
+  ]
+};
+
+const FEATURES = [
+  {
+    id: "design",
+    label: "Дизайн форума",
+    visual: "screens",
+    items: [
+      ["Умная галерея обоев", "Отдельные обои для ПК и для телефона, у каждого экрана своя картинка."],
+      ["Живые градиенты", "Плавно движущийся фон вместо картинки."],
+      ["Стили элементов", "Цвета, скругления и прозрачность для каждого блока форума."],
+      ["Размытие", "Матовое стекло под карточками с настройкой силы."],
+      ["Частицы", "Снег, звёзды, матрица и другие эффекты поверх фона."],
+      ["Слоты", "Сохраните несколько своих вариантов оформления и переключайтесь между ними."],
+      ["Каталог тем", "Готовые темы, которые ставятся в одно нажатие."]
+    ]
+  },
+  {
+    id: "tools",
+    label: "Инструменты",
+    visual: "reply",
+    items: [
+      ["Шаблоны КФ и ответы лидеров/АП", "Готовый ответ вставляется в тему одной кнопкой, без копирования из заметок."],
+      ["Таймер срока тем", "Показывает, сколько осталось до конца срока ответа (SLA)."],
+      ["Быстрый перенос", "Перемещает тему в нужный раздел без лишних страниц."],
+      ["Анализ БИО и СИТ", "Помогает проверить РП-биографии и РП-ситуации перед ответом."],
+      ["Быстрые росписи", "Подпись в теме за одно нажатие."],
+      ["Загрузчик скриншотов", "Загружает изображение и вставляет ссылку прямо в сообщение."],
+      ["Музыкальный плеер", "Играет прямо на форуме, отдельная вкладка не нужна."]
+    ]
+  },
+  {
+    id: "community",
+    label: "Сообщество и экономика",
+    visual: "chat",
+    items: [
+      ["Общий чат", "Переписка в реальном времени со всеми, у кого стоит скрипт."],
+      ["Дуэли", "Вызовите другого игрока прямо на форуме."],
+      ["Валюта BRC", "Внутренняя валюта скрипта."],
+      ["Магазин декора", "Украшения для профиля за BRC."],
+      ["Кейсы и лимитки", "Случайные предметы и вещи ограниченного выпуска."],
+      ["Рынок игроков", "Продавайте и покупайте предметы друг у друга."],
+      ["Облачная синхронизация", "Одни и те же настройки на ПК и на телефоне."]
+    ]
+  }
+];
+
+const INSTALL_GUIDES = [
+  {
+    id: "desktop",
+    label: "ПК",
+    steps: [
+      {
+        title: "Поставьте Tampermonkey",
+        text: "Откройте страницу расширения для своего браузера и добавьте его.",
+        links: [
+          ["Chrome", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"],
+          ["Edge", "https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd"],
+          ["Firefox", "https://addons.mozilla.org/firefox/addon/tampermonkey/"]
+        ]
+      },
+      {
+        title: "Разрешите скрипты",
+        text: "В Chrome и Edge: правый клик по значку Tampermonkey, «Управление расширением», включите пользовательские скрипты. Если такого пункта нет, включите режим разработчика на странице расширений. В Firefox этот шаг не нужен.",
+        links: []
+      },
+      {
+        title: "Установите BR Style",
+        text: "Откройте ссылку. Tampermonkey покажет страницу скрипта, нажмите на ней «Установить».",
+        links: [["Установить скрипт", "install"]]
+      },
+      {
+        title: "Обновите форум",
+        text: "Откройте форум или перезагрузите вкладку. Оформление изменится, появится панель скрипта.",
+        links: [["Открыть форум", "https://forum.blackrussia.online/"]]
+      }
+    ]
+  },
+  {
+    id: "android",
+    label: "Android",
+    steps: [
+      {
+        title: "Выберите браузер",
+        text: "Нужен браузер с расширениями: Firefox, Lemur или Kiwi. Kiwi больше не обновляется, поэтому для новой установки берите Firefox или Lemur.",
+        links: [
+          ["Firefox", "https://play.google.com/store/apps/details?id=org.mozilla.firefox"],
+          ["Lemur", "https://play.google.com/store/apps/details?id=com.lemurbrowser.exts"]
+        ]
+      },
+      {
+        title: "Поставьте Tampermonkey",
+        text: "Откройте ссылку в выбранном браузере. Если в Lemur или Kiwi скрипт потом не запускается, включите режим разработчика на странице расширений.",
+        links: [
+          ["Для Firefox", "https://addons.mozilla.org/android/addon/tampermonkey/"],
+          ["Для Lemur и Kiwi", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"]
+        ]
+      },
+      {
+        title: "Установите BR Style",
+        text: "В том же браузере откройте ссылку и нажмите «Установить» на странице Tampermonkey.",
+        links: [["Установить скрипт", "install"]]
+      },
+      {
+        title: "Обновите форум",
+        text: "Откройте форум в этом же браузере. Если телефон слабый, сразу выключите размытие.",
+        links: [["Открыть форум", "https://forum.blackrussia.online/"]]
+      }
+    ]
+  }
+];
+
+const DEMO_THEMES = [
+  { name: "Готика", accent: "#e11d48", text: "#fb7185", ink: "#ffffff", sky: ["#14070d", "#5d1428"], far: "#35101c", near: "#14080d", particles: "snow" },
+  { name: "Закат", accent: "#ff5e00", text: "#ff9a5c", ink: "#1c0a00", sky: ["#26101a", "#b04a22"], far: "#5e2720", near: "#1d0d10", particles: "none" },
+  { name: "Золото", accent: "#ffc400", text: "#ffc400", ink: "#1a1400", sky: ["#12100a", "#5a4714"], far: "#352a10", near: "#141008", particles: "stars" },
+  { name: "Шалфей", accent: "#4ade80", text: "#4ade80", ink: "#04170b", sky: ["#07120d", "#1d4a35"], far: "#123022", near: "#07130d", particles: "matrix" },
+  { name: "Лазурь", accent: "#60a5fa", text: "#60a5fa", ink: "#04101f", sky: ["#081019", "#2a566f"], far: "#17364a", near: "#08131b", particles: "snow" },
+  { name: "Графит", accent: "#94a3b8", text: "#b6c2d3", ink: "#0b0f15", sky: ["#0c0e12", "#3a414c"], far: "#23282f", near: "#0e1013", particles: "none" }
+];
+
+const PARTICLE_MODES = [["none", "Нет"], ["snow", "Снег"], ["stars", "Звёзды"], ["matrix", "Матрица"]];
+
+const byId = (id) => document.getElementById(id);
+const resolveLink = (target) => SITE_CONFIG.links[target] || target;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function create(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+function createLink(label, target, className = "link") {
+  return create("a", { class: className, href: resolveLink(target), target: "_blank", rel: "noopener", text: label });
+}
+
+function applyConfig() {
+  document.querySelectorAll("[data-version]").forEach((node) => {
+    node.textContent = `v${SITE_CONFIG.version}`;
+  });
+  document.querySelectorAll("[data-author]").forEach((node) => {
+    node.textContent = SITE_CONFIG.author;
+  });
+  document.querySelectorAll("[data-link]").forEach((node) => {
+    const url = SITE_CONFIG.links[node.dataset.link];
+    node.hidden = !url;
+    if (!url) return;
+    node.href = url;
+    node.target = "_blank";
+    node.rel = "noopener";
+  });
+}
+
+function setupMenu() {
+  const button = byId("menu-button");
+  const nav = byId("nav");
+  const toggle = (open) => {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  button.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) toggle(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".header")) toggle(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !nav.classList.contains("open")) return;
+    toggle(false);
+    button.focus();
+  });
+}
+
+function setupTabs(tabList, panelHost, entries, renderPanel, initialIndex = 0) {
+  const tabs = entries.map((entry) => create("button", {
+    type: "button",
+    role: "tab",
+    id: `tab-${entry.id}`,
+    "aria-controls": `panel-${entry.id}`,
+    text: entry.label
+  }));
+  const panels = entries.map((entry) => create("div", {
+    class: "tab-panel",
+    role: "tabpanel",
+    id: `panel-${entry.id}`,
+    "aria-labelledby": `tab-${entry.id}`
+  }, [renderPanel(entry)]));
+
+  const select = (index) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      const targets = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      const next = targets[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  tabList.append(...tabs);
+  panelHost.append(...panels);
+  select(initialIndex);
+}
+
+function drawScene(svg) {
+  let seed = 7;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const skyline = (kind, base, minHeight, spread) => {
+    let markup = "";
+    let x = -20;
+    while (x < 620) {
+      const width = 64 + Math.round(random() * 56);
+      const height = minHeight + Math.round(random() * spread);
+      const top = base - height;
+      markup += `<rect class="${kind}" x="${x}" y="${top}" width="${width}" height="${height + 4}"/>`;
+      if (kind === "near") {
+        markup += `<path class="near" d="M${x + width / 2} ${top}v-20h2v20z"/>`;
+        for (let wy = top + 14; wy < base - 16; wy += 19) {
+          for (let wx = x + 10; wx < x + width - 12; wx += 16) {
+            if (random() > 0.62) {
+              markup += `<rect class="lamp" x="${wx}" y="${wy}" width="8" height="10" opacity="${(0.35 + random() * 0.6).toFixed(2)}"/>`;
+            }
+          }
+        }
+      }
+      x += width + (kind === "near" ? Math.round(random() * 22) : 0);
+    }
+    return markup;
+  };
+  const marks = Array.from({ length: 9 }, (_, i) => `<rect class="mark" x="${i * 72 - 10}" y="580" width="36" height="3"/>`).join("");
+  svg.innerHTML = `<circle class="moon" cx="84" cy="304" r="20" opacity="0.92"/>${skyline("far", 556, 170, 100)}${skyline("near", 562, 90, 120)}<rect class="road" y="560" width="600" height="40"/>${marks}`;
+}
+
+function createScreen(label, className, viewBox) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "scene");
+  svg.setAttribute("viewBox", viewBox);
+  svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
+  svg.style.zIndex = "0";
+  drawScene(svg);
+  return create("div", { class: className }, [svg, create("span", { text: label })]);
+}
+
+const VISUALS = {
+  screens: () => create("div", { class: "visual screens", "aria-hidden": "true" }, [
+    createScreen("ПК", "screen", "0 220 600 380"),
+    createScreen("Телефон", "screen screen-phone", "300 220 240 380")
+  ]),
+  reply: () => create("div", { class: "visual reply", "aria-hidden": "true" }, [
+    create("div", { class: "timer" }, [create("span", { text: "Пример: до конца срока 7 ч 40 мин" }), create("i")]),
+    create("div", { class: "reply-text", text: "Здравствуйте! Ваша жалоба взята на рассмотрение. Ожидайте ответа в этой теме." }),
+    create("div", { class: "reply-row" }, [
+      create("span", { class: "state-ok", text: "Одобрить" }),
+      create("span", { class: "state-no", text: "Отказать" }),
+      create("span", { text: "На рассмотрение" })
+    ])
+  ]),
+  chat: () => create("div", { class: "visual chat", "aria-hidden": "true" }, [
+    create("p", {}, [create("b", { text: "Игрок 1" }), "Кто на дуэль?"]),
+    create("p", {}, [create("b", { text: "Игрок 2" }), "Давай, ставлю 50 BRC"]),
+    create("p", { class: "mine", text: "Я следующий" })
+  ])
+};
+
+function renderFeatures(category) {
+  return create("div", { class: "bento" }, category.items.map(([title, text], index) => {
+    const tile = create("article", { class: "tile" }, [create("h3", { text: title }), create("p", { text })]);
+    if (index === 0) tile.append(VISUALS[category.visual]());
+    return tile;
+  }));
+}
+
+function renderGuide(guide) {
+  return create("ol", { class: "install" }, guide.steps.map((step) => {
+    const item = create("li", {}, [create("h3", { text: step.title }), create("p", { text: step.text })]);
+    if (step.links.length) {
+      item.append(create("div", { class: "links" }, step.links.map(([label, target]) => createLink(label, target))));
+    }
+    return item;
+  }));
+}
+
+function renderCatalog() {
+  const cards = SITE_CONFIG.scripts.filter((script) => script.visible !== false).map((script) => create("article", { class: "script" }, [
+    create("div", { class: "script-title" }, [
+      create("h3", { text: script.name }),
+      create("span", { class: "badge", text: `v${script.version || SITE_CONFIG.version}` })
+    ]),
+    create("p", { text: script.description }),
+    create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))),
+    createLink("Установить", script.url || "install", "button button-main button-small")
+  ]));
+  const soon = SITE_CONFIG.comingSoon;
+  if (soon.visible) {
+    const card = create("article", { class: "script script-soon" }, [create("h3", { text: soon.title }), create("p", { text: soon.text })]);
+    if (SITE_CONFIG.links.vkChat) card.append(createLink(soon.button, "vkChat", "button button-quiet button-small"));
+    cards.push(card);
+  }
+  byId("script-list").append(...cards);
+}
+
+function renderFaq() {
+  byId("faq-list").append(...SITE_CONFIG.faq.map((entry, index) => {
+    const answer = create("div", { class: "answer" }, entry.answer.map((text) => create("p", { text })));
+    if (entry.link && SITE_CONFIG.links[entry.link.to]) answer.append(createLink(entry.link.label, entry.link.to));
+    const details = create("details", { name: "faq" }, [create("summary", { text: entry.question }), answer]);
+    details.open = index === 0;
+    return details;
+  }));
+}
+
+function createParticles(canvas) {
+  const context = canvas.getContext("2d");
+  const glyphs = "БРКФ0123456789";
+  let mode = "none";
+  let color = "#ffffff";
+  let items = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let visible = true;
+  let previous = 0;
+
+  const spawn = () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: 1 + Math.random() * 2,
+    speed: 18 + Math.random() * 34,
+    phase: Math.random() * Math.PI * 2
+  });
+
+  const draw = (time) => {
+    const delta = Math.min((time - previous) / 1000, 0.05);
+    previous = time;
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = mode === "matrix" ? color : "#ffffff";
+    context.font = "600 13px monospace";
+    for (const item of items) {
+      if (mode === "snow") {
+        item.y += item.speed * delta;
+        item.x += Math.sin(time / 1400 + item.phase) * 10 * delta;
+        context.globalAlpha = 0.75;
+        context.beginPath();
+        context.arc(item.x, item.y, item.size, 0, Math.PI * 2);
+        context.fill();
+      } else if (mode === "stars") {
+        context.globalAlpha = 0.25 + 0.65 * Math.abs(Math.sin(time / 1600 + item.phase));
+        context.beginPath();
+        context.arc(item.x, item.y * 0.7, item.size * 0.7, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        item.y += item.speed * 2 * delta;
+        for (let i = 0; i < 6; i += 1) {
+          context.globalAlpha = 0.7 - i * 0.11;
+          context.fillText(glyphs[Math.floor(item.phase * 10 + i + item.y / 40) % glyphs.length], item.x, item.y - i * 15);
+        }
+      }
+      if (item.y > height + 90) {
+        item.y = -8;
+        item.x = Math.random() * width;
+      }
+    }
+    context.globalAlpha = 1;
+  };
+
+  const loop = (time) => {
+    draw(time);
+    frame = requestAnimationFrame(loop);
+  };
+
+  const refresh = () => {
+    cancelAnimationFrame(frame);
+    previous = performance.now();
+    if (mode === "none" || !visible) {
+      if (mode === "none") context.clearRect(0, 0, width, height);
+      return;
+    }
+    if (reducedMotion.matches) draw(previous);
+    else frame = requestAnimationFrame(loop);
+  };
+
+  const rebuild = () => {
+    const amount = { none: 0, snow: 70, stars: 80, matrix: 24 }[mode];
+    items = Array.from({ length: amount }, spawn);
+    refresh();
+  };
+
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    rebuild();
+  }).observe(canvas);
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    refresh();
+  }).observe(canvas);
+
+  reducedMotion.addEventListener("change", refresh);
+
+  return (nextMode, nextColor) => {
+    mode = nextMode;
+    color = nextColor;
+    rebuild();
+  };
+}
+
+function setupDemo() {
+  const demo = byId("demo");
+  const blur = byId("blur");
+  const setParticles = createParticles(byId("particles"));
+  let theme = DEMO_THEMES[0];
+
+  drawScene(demo.querySelector("[data-scene]"));
+
+  const modeButtons = PARTICLE_MODES.map(([id, label]) => {
+    const button = create("button", { type: "button", text: label, "data-mode": id });
+    button.addEventListener("click", () => selectMode(id));
+    return button;
+  });
+
+  const themeButtons = DEMO_THEMES.map((entry) => {
+    const button = create("button", {
+      class: "swatch",
+      type: "button",
+      title: entry.name,
+      "aria-label": `Тема «${entry.name}»`,
+      style: `--a:${entry.accent};--b:${entry.sky[1]}`
+    });
+    button.addEventListener("click", () => selectTheme(entry));
+    return button;
+  });
+
+  function selectMode(mode) {
+    modeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+    setParticles(mode, theme.accent);
+  }
+
+  function selectTheme(next) {
+    theme = next;
+    const values = {
+      "--accent": next.accent,
+      "--accent-text": next.text,
+      "--accent-ink": next.ink,
+      "--sky-top": next.sky[0],
+      "--sky-low": next.sky[1],
+      "--far": next.far,
+      "--near": next.near
+    };
+    Object.entries(values).forEach(([key, value]) => demo.style.setProperty(key, value));
+    themeButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(DEMO_THEMES[index] === next)));
+    byId("theme-name").textContent = next.name;
+    selectMode(next.particles);
+  }
+
+  const updateBlur = () => {
+    demo.style.setProperty("--blur", `${blur.value}px`);
+    byId("blur-value").textContent = `${blur.value} px`;
+  };
+
+  blur.addEventListener("input", updateBlur);
+  byId("swatches").append(...themeButtons);
+  byId("particle-choice").append(...modeButtons);
+  updateBlur();
+  selectTheme(theme);
+}
+
+function setupReveal() {
+  if (!("IntersectionObserver" in window) || reducedMotion.matches) return;
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      entry.target.classList.add("shown");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+}
+
+applyConfig();
+setupMenu();
+setupTabs(byId("feature-tabs"), byId("feature-panels"), FEATURES, renderFeatures);
+setupTabs(byId("install-tabs"), byId("install-panels"), INSTALL_GUIDES, renderGuide, /Android/i.test(navigator.userAgent) ? 1 : 0);
+renderCatalog();
+renderFaq();
+setupDemo();
+setupReveal();
+</script>
+</body>
+</html>
