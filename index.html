@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BR Style — расширение для форума Black Russia</title>
 <meta name="description" content="Скрипт для Tampermonkey: темы и обои для форума Black Russia, шаблоны ответов для КФ и лидеров, общий чат. Установка на ПК и Android.">
-<meta name="theme-color" content="#0b0d14">
+<meta name="theme-color" content="#090b10">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="BR Style — расширение для форума Black Russia">
@@ -17,25 +17,29 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg: #0b0d14;
-  --bg-raised: #111318;
-  --card: #151821;
-  --card-soft: #1b1f2a;
-  --line: rgba(255, 255, 255, 0.09);
-  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --text: #f3f4f7;
-  --muted: #a7adbb;
+  --bg: #090b10;
+  --surface: #10141f;
+  --surface-2: #151a28;
+  --hover: #1b2132;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --text: #eef0f5;
+  --muted: #9ba2b3;
   --red: #e11d48;
-  --red-hover: #c81840;
+  --red-hover: #c9183f;
   --rose: #fb7185;
-  --ok: #6fcf97;
-  --wait: #e5b567;
-  --r-xl: 28px;
-  --r-lg: 20px;
-  --r-md: 12px;
-  --r-sm: 8px;
-  --gutter: max(20px, calc((100vw - 1200px) / 2));
-  --header: 68px;
+  --tint: rgba(225, 29, 72, 0.16);
+  --ok: #7cc79a;
+  --wait: #d9b26a;
+  --r-outer: 16px;
+  --r-inner: 10px;
+  --r-control: 8px;
+  --r-small: 6px;
+  --control: 40px;
+  --header: 56px;
+  --gutter: max(24px, calc((100vw - 1160px) / 2));
+  --fast: 160ms ease-out;
 }
 
 * {
@@ -45,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 16px);
+  scroll-padding-top: calc(var(--header) + 24px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -53,7 +57,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 16px/1.6 Manrope, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 15px/1.55 Manrope, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -68,21 +72,32 @@ ul, ol {
 }
 
 h1, h2, h3 {
-  line-height: 1.12;
-  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-h2 {
-  font-size: clamp(28px, 3.4vw, 42px);
+p {
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 50px);
   font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 h3 {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
 }
 
 a {
@@ -102,7 +117,7 @@ button {
 
 :focus-visible {
   outline: 2px solid var(--rose);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 [hidden] {
@@ -112,10 +127,10 @@ button {
 .skip {
   position: fixed;
   z-index: 30;
-  top: 12px;
-  left: 12px;
-  padding: 10px 16px;
-  border-radius: var(--r-md);
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-control);
   background: var(--text);
   color: var(--bg);
   transform: translateY(-80px);
@@ -126,11 +141,7 @@ button {
 }
 
 .section {
-  padding: clamp(56px, 8vw, 112px) var(--gutter);
-}
-
-.section-raised {
-  background: var(--bg-raised);
+  padding: 0 var(--gutter) clamp(56px, 6vw, 80px);
 }
 
 .section-head {
@@ -138,13 +149,13 @@ button {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(24px, 3vw, 40px);
+  gap: 16px 32px;
+  margin-bottom: 20px;
 }
 
 .section-head p {
-  max-width: 54ch;
-  margin-top: 12px;
+  max-width: 62ch;
+  margin-top: 6px;
   color: var(--muted);
 }
 
@@ -152,17 +163,13 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 12px 24px;
-  border-radius: 14px;
-  font-weight: 700;
-  line-height: 1.2;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.button:active {
-  transform: scale(0.98);
+  transition: background-color var(--fast);
 }
 
 .button-main {
@@ -175,29 +182,50 @@ button {
 }
 
 .button-quiet {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .button-quiet:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: var(--hover);
 }
 
 .button-small {
-  min-height: 44px;
-  padding: 8px 18px;
-  border-radius: var(--r-md);
-  font-size: 15px;
+  min-height: var(--control);
+  padding: 6px 14px;
+  font-size: 14px;
 }
 
 .badge {
-  padding: 3px 9px;
-  border-radius: var(--r-sm);
-  background: rgba(251, 113, 133, 0.14);
-  color: var(--rose);
+  padding: 1px 7px;
+  border-radius: var(--r-small);
+  background: var(--surface-2);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color var(--fast);
+}
+
+.link:hover {
+  color: var(--rose);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
 }
 
 .header {
@@ -207,39 +235,38 @@ button {
   height: var(--header);
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 13, 20, 0.82);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(9, 11, 16, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header-row {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   height: 100%;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-height: 44px;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand svg {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
 }
 
 .nav {
   display: flex;
-  gap: 4px;
   margin-left: auto;
 }
 
@@ -247,18 +274,21 @@ button {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
+  padding: 0 11px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s;
+  transition: color var(--fast);
 }
 
 .nav a:hover {
   color: var(--text);
+}
+
+.nav a[aria-current] {
+  color: var(--rose);
 }
 
 .menu-button {
@@ -266,9 +296,8 @@ button {
   place-items: center;
   width: 44px;
   height: 44px;
+  margin-right: -10px;
   padding: 0;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .menu-button svg {
@@ -277,7 +306,7 @@ button {
 }
 
 .menu-button path {
-  transition: transform 0.2s;
+  transition: transform var(--fast);
   transform-origin: center;
 }
 
@@ -291,35 +320,28 @@ button {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
-  padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 96px);
-}
-
-.hero h1 {
-  font-size: clamp(36px, 4.7vw, 60px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(56px, 6vw, 80px);
 }
 
 .hero-text {
-  max-width: 46ch;
-  margin-top: 22px;
+  max-width: 48ch;
+  margin-top: 16px;
   color: var(--muted);
-  font-size: clamp(17px, 1.4vw, 19px);
+  font-size: 17px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 .hero-note {
-  margin-top: 20px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: 14px;
 }
@@ -332,15 +354,42 @@ button {
   --far: #35101c;
   --near: #14080d;
   --blur: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  box-shadow: var(--shine);
+}
+
+.demo-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.demo-head .badge {
+  margin-left: auto;
+}
+
+.demo-head svg {
+  width: 18px;
+  height: 18px;
+}
+
+.preview {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  gap: 12px;
-  padding: 16px;
-  border-radius: var(--r-xl);
-  background: linear-gradient(var(--sky-top), var(--sky-low) 78%);
-  box-shadow: 0 0 0 1px var(--line), var(--shine), 0 32px 64px -32px #000;
+  gap: 8px;
+  padding: 12px 12px 92px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--sky-top), var(--sky-low) 88%);
 }
 
 .scene, .particles {
@@ -364,7 +413,7 @@ button {
 }
 
 .scene .moon {
-  fill: #fff3e3;
+  display: none;
 }
 
 .scene .road {
@@ -376,8 +425,8 @@ button {
 }
 
 .surface {
-  border-radius: var(--r-md);
-  background: rgba(10, 12, 18, 0.66);
+  border-radius: var(--r-inner);
+  background: rgba(9, 11, 16, 0.7);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
 }
@@ -386,16 +435,13 @@ button {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 14px;
-  font-size: 14px;
+  padding: 7px 12px;
+  color: #c3c7d1;
+  font-size: 13px;
 }
 
 .forum-bar b {
   color: var(--accent-text, var(--accent));
-}
-
-.forum-bar span {
-  color: #c3c7d1;
 }
 
 .forum-bar span:last-child {
@@ -403,31 +449,32 @@ button {
 }
 
 .threads {
-  padding: 4px 14px;
+  padding: 0 12px;
 }
 
 .threads li {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 11px 0;
+  gap: 10px;
+  padding: 8px 0;
 }
 
 .threads li + li {
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--line);
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-small);
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  transition: background-color var(--fast);
 }
 
 .threads p {
@@ -461,240 +508,257 @@ button {
   color: #b4b9c6;
 }
 
-.panel {
+.setting {
   display: grid;
-  gap: 14px;
-  margin-top: clamp(48px, 7vw, 104px);
-  padding: 16px;
-  border-radius: var(--r-md);
-  background: rgba(13, 15, 22, 0.9);
-}
-
-.panel-title {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.panel-title output {
-  color: var(--accent-text, var(--accent));
-}
-
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.swatch {
-  height: 44px;
-  padding: 0;
-  border-radius: var(--r-sm);
-  background: linear-gradient(145deg, var(--a) 0 46%, var(--b) 47%);
-  transition: box-shadow 0.2s;
-}
-
-.swatch[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px #0d0f16, 0 0 0 4px var(--text);
-}
-
-.control {
-  display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 46px;
+  grid-template-columns: 148px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  color: #c3c7d1;
-  font-size: 14px;
+  gap: 4px 16px;
+  min-height: 56px;
+  padding: 6px 16px;
 }
 
-.control output {
-  text-align: right;
+.setting + .setting {
+  border-top: 1px solid var(--line);
+}
+
+.setting-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.setting-name output {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
-.control input {
+.swatches {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -6px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.swatch::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-control);
+  background: linear-gradient(135deg, var(--a) 49%, var(--b) 51%);
+  transition: box-shadow var(--fast);
+}
+
+.swatch:hover::before {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-strong);
+}
+
+.swatch[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
+}
+
+.setting input {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 44px;
-  margin: -8px 0;
-  background: transparent;
-  accent-color: var(--accent);
+  margin: 0;
+  background: linear-gradient(90deg, var(--red) var(--fill, 50%), var(--hover) var(--fill, 50%)) center / 100% 4px no-repeat;
   cursor: pointer;
 }
 
-.control .choice {
-  grid-column: 2 / -1;
+.setting input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
 }
 
-.choice {
+.setting input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.choice, .tabs {
   display: flex;
-  gap: 4px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-inner);
+  background: var(--surface-2);
+}
+
+.choice button, .tabs button {
+  min-height: 38px;
+  padding: 4px 14px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color var(--fast), color var(--fast);
 }
 
 .choice button {
-  flex: 1;
-  min-height: 44px;
-  padding: 0 6px;
-  border-radius: var(--r-sm);
-  color: #c3c7d1;
-  font-size: 14px;
-  font-weight: 600;
+  flex: 1 1 auto;
+  padding: 4px 8px;
 }
 
-.choice button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.tabs button {
-  min-height: 44px;
-  padding: 8px 18px;
-  border-radius: 12px;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.tabs button:hover {
+.choice button:hover, .tabs button:hover {
   color: var(--text);
 }
 
-.tabs button[aria-selected="true"] {
-  background: var(--text);
-  color: var(--bg);
+.choice button[aria-pressed="true"], .tabs button[aria-selected="true"] {
+  background: var(--tint);
+  color: var(--rose);
 }
 
 .tab-panel {
-  animation: appear 0.35s ease-out;
+  animation: appear 200ms ease-out;
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bento, .install, .catalog, #faq-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  box-shadow: var(--shine);
 }
 
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(108px, auto));
 }
 
 .tile {
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--card);
-  box-shadow: var(--shine);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-left: 1px solid var(--line);
+}
+
+.tile:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
 }
 
 .tile p {
-  margin-top: 8px;
+  margin-top: 2px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .tile:first-child {
   display: flex;
   flex-direction: column;
-  grid-column: span 2;
-  grid-row: span 2;
-  padding: 26px;
+  gap: 0;
+  grid-row: 1 / -1;
+  padding: 20px;
+  border: 0;
+  background: var(--surface-2);
 }
 
 .tile:first-child h3 {
-  font-size: 23px;
-  letter-spacing: -0.02em;
-}
-
-.tile:nth-child(n + 6) {
-  grid-column: span 2;
+  font-size: 18px;
+  letter-spacing: -0.015em;
 }
 
 .visual {
   flex: 1;
   display: flex;
-  min-height: 210px;
-  margin-top: 24px;
+  min-height: 190px;
+  margin-top: 16px;
 }
 
 .screens {
-  align-items: end;
-  gap: 14px;
+  gap: 10px;
 }
 
 .screen {
   position: relative;
   overflow: hidden;
   flex: 1;
-  height: 210px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-inner);
   background: linear-gradient(#14070d, #7a1a35);
   --far: #42131f;
   --near: #16080d;
 }
 
 .screen-phone {
-  flex: 0 0 104px;
-  border-radius: 16px;
-  background: linear-gradient(#0a1420, #27566e);
-  --far: #17384a;
-  --near: #08131b;
+  flex: 0 0 96px;
 }
 
 .screen span {
   position: absolute;
-  top: 10px;
-  left: 12px;
+  top: 8px;
+  left: 8px;
+  padding: 1px 7px;
+  border-radius: var(--r-small);
+  background: rgba(9, 11, 16, 0.78);
   font-size: 13px;
   font-weight: 600;
 }
 
 .reply {
   flex-direction: column;
-  justify-content: end;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   font-size: 14px;
 }
 
 .reply-text {
-  padding: 16px;
-  border-radius: var(--r-md);
-  background: var(--card-soft);
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
 }
 
 .reply-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .reply-row span {
-  padding: 8px 12px;
-  border-radius: var(--r-sm);
-  background: var(--card-soft);
+  padding: 6px 11px;
+  border-radius: var(--r-control);
+  background: var(--hover);
   font-weight: 600;
 }
 
-.reply-row .state-ok {
-  background: rgba(111, 207, 151, 0.12);
-}
-
 .reply-row .state-no {
-  background: rgba(251, 113, 133, 0.12);
   color: var(--rose);
 }
 
@@ -706,27 +770,25 @@ button {
 
 .timer i {
   display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--wait) 68%, var(--card-soft) 68%);
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--wait) 68%, var(--hover) 68%);
 }
 
 .chat {
   flex-direction: column;
-  justify-content: end;
+  justify-content: center;
   align-items: start;
-  gap: 8px;
-  font-size: 14px;
+  gap: 6px;
 }
 
 .chat p {
   max-width: 84%;
   margin: 0;
-  padding: 10px 14px;
-  border-radius: 4px 14px 14px 14px;
-  background: var(--card-soft);
+  padding: 7px 12px;
+  border-radius: 3px var(--r-inner) var(--r-inner) var(--r-inner);
+  background: var(--hover);
   color: var(--text);
-  font-size: 14px;
 }
 
 .chat b {
@@ -737,7 +799,7 @@ button {
 
 .chat .mine {
   align-self: end;
-  border-radius: 14px 4px 14px 14px;
+  border-radius: var(--r-inner) 3px var(--r-inner) var(--r-inner);
   background: var(--red);
 }
 
@@ -745,17 +807,14 @@ button {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   counter-reset: step;
-  border: 1px solid var(--line);
-  border-radius: var(--r-xl);
-  background: var(--card);
-  box-shadow: var(--shine);
 }
 
 .install li {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 10px;
+  padding: 20px 20px 10px;
   counter-increment: step;
 }
 
@@ -767,120 +826,101 @@ button {
   content: counter(step);
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 20px;
-  border-radius: 11px;
-  background: rgba(251, 113, 133, 0.14);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-small);
+  background: var(--tint);
   color: var(--rose);
+  font-size: 13px;
   font-weight: 700;
 }
 
+.install h3 {
+  line-height: 24px;
+}
+
+.install p, .install .links {
+  grid-column: 1 / -1;
+}
+
 .install p {
-  margin: 8px 0 14px;
+  margin: 10px 0 8px;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  margin-top: auto;
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--rose);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration-color: rgba(251, 113, 133, 0.4);
-  text-underline-offset: 4px;
-}
-
-.link:hover {
-  text-decoration-color: currentColor;
-}
-
-.catalog {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-  gap: 16px;
+  font-size: 14px;
 }
 
 .script {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--card);
-  box-shadow: var(--shine);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 232px;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 16px 20px;
+}
+
+.script + .script {
+  border-top: 1px solid var(--line);
 }
 
 .script-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 4px 8px;
 }
 
 .script h3 {
-  font-size: 21px;
-  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .script > p {
-  margin: 12px 0 16px;
   color: var(--muted);
+  font-size: 14px;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-bottom: 24px;
+  gap: 0 12px;
+  margin-top: 4px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.tags li::before {
-  content: "#";
-  color: var(--rose);
+.script-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.script .button {
-  margin-top: auto;
+.script-main {
+  padding-block: 24px;
+  background: var(--surface-2);
 }
 
-.script-soon {
-  border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.16);
-  background: none;
-  box-shadow: none;
+.script-main h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.script-main > p {
+  color: var(--text);
+  font-size: 15px;
 }
 
 .faq {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  gap: clamp(24px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 20px 48px;
   align-items: start;
 }
 
 .faq > div > p {
-  margin: 12px 0 8px;
+  margin: 6px 0;
   color: var(--muted);
 }
 
-.faq details {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq details:first-child {
+.faq details + details {
   border-top: 1px solid var(--line);
 }
 
@@ -888,13 +928,23 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 0;
-  font-size: 18px;
+  gap: 16px;
+  min-height: 52px;
+  padding: 12px 20px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   cursor: pointer;
   list-style: none;
+  transition: background-color var(--fast);
+}
+
+.faq summary:hover {
+  background: var(--surface-2);
+}
+
+.faq summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--r-outer);
 }
 
 .faq summary::-webkit-details-marker {
@@ -904,34 +954,38 @@ button {
 .faq summary::after {
   content: "";
   flex: none;
-  width: 9px;
-  height: 9px;
-  margin: -4px 6px 0 0;
-  border: solid var(--rose);
+  width: 7px;
+  height: 7px;
+  margin: -4px 4px 0 0;
+  border: solid var(--muted);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-  transition: transform 0.2s;
+  transition: transform var(--fast);
 }
 
 .faq details[open] summary::after {
   margin-top: 4px;
+  border-color: var(--rose);
   transform: rotate(225deg);
 }
 
 .answer {
-  max-width: 66ch;
-  padding-bottom: 22px;
+  max-width: 74ch;
+  padding: 0 20px 16px;
   color: var(--muted);
 }
 
 .answer p + p {
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+.answer .link {
+  color: var(--text);
 }
 
 .footer {
-  padding: 48px var(--gutter) max(40px, env(safe-area-inset-bottom));
+  padding: 16px var(--gutter) max(24px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
-  background: var(--bg-raised);
 }
 
 .footer-row {
@@ -939,66 +993,295 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 4px 32px;
 }
 
 .footer-row > div:first-child {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.footer .links {
-  gap: 0 24px;
-  margin: 0;
-}
-
-.footer .link {
-  color: var(--text);
-  text-decoration-color: rgba(255, 255, 255, 0.25);
-}
-
-.disclaimer {
-  max-width: 76ch;
-  margin-top: 20px;
+  gap: 6px 10px;
   color: var(--muted);
   font-size: 14px;
 }
 
+.footer-row strong {
+  color: var(--text);
+}
+
+.disclaimer {
+  max-width: 90ch;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.admin {
+  min-height: 100vh;
+  padding: 0 max(16px, calc((100vw - 800px) / 2)) 120px;
+}
+
+.admin-open .header,
+.admin-open main,
+.admin-open .footer,
+.admin-open .skip {
+  display: none;
+}
+
+.admin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.admin-top .entry-actions {
+  flex: none;
+}
+
+.admin h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.admin h2 {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.admin-login {
+  display: grid;
+  gap: 16px;
+  max-width: 380px;
+  margin: clamp(24px, 12vh, 112px) auto 0;
+}
+
+.admin-login > p {
+  color: var(--muted);
+}
+
+.admin .tabs {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.admin .tabs button {
+  flex: 1 0 auto;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field label, .check {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field small, .fields > small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color var(--fast);
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--rose);
+}
+
+.error {
+  color: var(--rose);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.entries {
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  box-shadow: var(--shine);
+}
+
+.entries:empty {
+  display: none;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+
+.entry summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.entry summary:hover, .entry[open] summary {
+  background: var(--surface-2);
+}
+
+.entry summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry strong {
+  font-weight: 600;
+}
+
+.entry summary span {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry .fields {
+  padding: 10px 16px 16px;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-danger {
+  color: var(--rose);
+}
+
+.button-danger:hover {
+  background: var(--tint);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.save-bar {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px max(16px, calc((100vw - 800px) / 2)) max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.save-bar p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.save-bar div {
+  display: flex;
+  gap: 8px;
+}
+
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition: opacity 240ms ease-out;
 }
 
 .js .reveal.shown {
   opacity: 1;
-  transform: none;
 }
 
-@media (max-width: 1060px) {
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+
+  .choice button, .tabs button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1000px) {
   .header .button {
     margin-left: auto;
   }
 
   .menu-button {
     display: grid;
-    margin-left: -8px;
   }
 
   .nav {
     position: absolute;
     top: 100%;
-    left: 0;
     right: 0;
+    left: 0;
     display: none;
     flex-direction: column;
-    padding: 12px var(--gutter) 20px;
+    padding: 4px var(--gutter) 12px;
     border-bottom: 1px solid var(--line);
-    background: var(--bg-raised);
+    background: var(--surface);
   }
 
   .nav.open {
@@ -1006,18 +1289,32 @@ button {
   }
 
   .nav a {
-    min-height: 48px;
+    min-height: 46px;
     padding: 0;
     color: var(--text);
-    font-size: 17px;
+    font-size: 15px;
+  }
+
+  .nav a + a {
+    border-top: 1px solid var(--line);
   }
 
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
   }
 
-  .tile:nth-child(n + 6) {
-    grid-column: span 1;
+  .tile:first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .tile:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  .tile:nth-child(even) {
+    border-left: 0;
   }
 
   .install {
@@ -1031,56 +1328,50 @@ button {
   .install li:nth-child(n + 3) {
     border-top: 1px solid var(--line);
   }
+
+  .script {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .script > p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 860px) {
   .hero, .faq {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .demo {
-    width: 100%;
-  }
 }
 
 @media (max-width: 600px) {
   :root {
     --gutter: 16px;
-    --header: 62px;
   }
 
-  .header-row {
-    gap: 12px;
+  .hero {
+    gap: 28px;
+    padding-top: 28px;
   }
 
-  .header .button {
-    padding: 8px 14px;
-  }
-
-  .menu-button {
-    margin-left: -4px;
+  .hero-text {
+    margin-top: 12px;
+    font-size: 16px;
   }
 
   .hero-actions .button {
     width: 100%;
   }
 
-  .demo {
-    padding: 12px;
-    border-radius: 24px;
+  .setting {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 14px;
   }
 
-  .panel {
-    padding: 14px;
-  }
-
-  .control {
-    grid-template-columns: 64px minmax(0, 1fr) 42px;
-    gap: 8px;
-  }
-
-  .control .choice {
-    grid-column: 1 / -1;
+  .setting-name {
+    display: flex;
+    justify-content: space-between;
   }
 
   .tabs {
@@ -1089,61 +1380,67 @@ button {
 
   .tabs button {
     flex: 1;
-    padding: 8px;
-    font-size: 14px;
+    padding: 4px 6px;
   }
 
   .bento, .install {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bento {
-    gap: 10px;
-  }
-
   .tile {
-    padding: 18px;
-  }
-
-  .tile:first-child, .tile:nth-child(n + 6) {
-    grid-column: auto;
+    padding: 13px 16px;
+    border-left: 0;
   }
 
   .tile:first-child {
-    padding: 20px;
+    padding: 16px;
   }
 
   .install li {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 22px 18px;
+    padding: 16px 16px 6px;
   }
 
-  .install li::before {
-    grid-row: span 3;
-    margin: 0;
-  }
-
-  .install li > * {
-    grid-column: 2;
-  }
-
-  .install li + li {
+  .install li:nth-child(n + 2) {
     border-top: 1px solid var(--line);
     border-left: 0;
   }
 
+  .install p, .install .links {
+    grid-column: 2;
+  }
+
   .install p {
-    margin-bottom: 4px;
+    margin: 4px 0 2px;
   }
 
   .script {
-    padding: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px;
   }
 
-  .script .button {
-    width: 100%;
+  .script > p {
+    grid-row: auto;
+  }
+
+  .script-actions .button {
+    flex: 1;
+  }
+
+  .faq summary {
+    padding-inline: 16px;
+  }
+
+  .answer {
+    padding-inline: 16px;
+  }
+
+  .save-bar div {
+    flex: 1 1 100%;
+  }
+
+  .save-bar .button {
+    flex: 1;
   }
 }
 
@@ -1165,7 +1462,6 @@ button {
 
   .js .reveal {
     opacity: 1;
-    transform: none;
   }
 }
 </style>
@@ -1197,8 +1493,8 @@ button {
 <main id="main">
   <section class="hero" id="top">
     <div>
-      <h1>Расширение для форума Black Russia</h1>
-      <p class="hero-text">Меняет оформление форума, добавляет инструменты для игроков, лидеров и КФ и общий чат прямо на странице. Ставится через Tampermonkey.</p>
+      <h1 data-text="heroTitle"></h1>
+      <p class="hero-text" data-text="heroText"></p>
       <div class="hero-actions">
         <a class="button button-main" data-link="install">Установить скрипт</a>
         <a class="button button-quiet" href="#install">Как установить (ПК и Android)</a>
@@ -1208,31 +1504,33 @@ button {
     </div>
 
     <div class="demo" id="demo" role="group" aria-label="Интерактивный пример оформления форума">
-      <svg class="scene" data-scene viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
-      <div class="surface forum-bar"><b>Форум</b><span>Профиль</span><span>Темы</span><span>Пример</span></div>
-      <ul class="surface threads">
-        <li><span class="avatar" aria-hidden="true">Ж</span><p>Жалоба на игрока<small>Жалобы</small></p><span class="state state-wait">На рассмотрении</span></li>
-        <li><span class="avatar" aria-hidden="true">Б</span><p>Биография персонажа<small>РП-биографии</small></p><span class="state state-ok">Одобрено</span></li>
-        <li><span class="avatar" aria-hidden="true">С</span><p>РП-ситуация<small>РП-ситуации</small></p><span class="state state-closed">Закрыто</span></li>
-      </ul>
-      <div class="panel">
-        <div class="panel-title"><span>Тема оформления</span><output id="theme-name"></output></div>
+      <div class="demo-head"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e11d48"/><path d="M10 7v18M10 8h7a4 4 0 0 1 0 8h-7m0 0h8a4.5 4.5 0 0 1 0 9h-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span>BR Style</span><span class="badge" data-version></span></div>
+      <div class="preview">
+        <svg class="scene" data-scene viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+        <div class="surface forum-bar"><b>Форум</b><span>Профиль</span><span>Темы</span><span>Пример</span></div>
+        <ul class="surface threads">
+          <li><span class="avatar" aria-hidden="true">Ж</span><p>Жалоба на игрока<small>Жалобы</small></p><span class="state state-wait">На рассмотрении</span></li>
+          <li><span class="avatar" aria-hidden="true">Б</span><p>Биография персонажа<small>РП-биографии</small></p><span class="state state-ok">Одобрено</span></li>
+          <li><span class="avatar" aria-hidden="true">С</span><p>РП-ситуация<small>РП-ситуации</small></p><span class="state state-closed">Закрыто</span></li>
+        </ul>
+      </div>
+      <div class="setting">
+        <div class="setting-name"><span>Тема оформления</span><output id="theme-name"></output></div>
         <div class="swatches" id="swatches"></div>
-        <div class="control">
-          <label for="blur">Размытие</label>
-          <input id="blur" type="range" min="0" max="20" value="10">
-          <output id="blur-value" for="blur">10 px</output>
-        </div>
-        <div class="control">
-          <span id="particles-label">Частицы</span>
-          <div class="choice" id="particle-choice" role="group" aria-labelledby="particles-label"></div>
-        </div>
+      </div>
+      <div class="setting">
+        <div class="setting-name"><label for="blur">Размытие</label><output id="blur-value" for="blur">10 px</output></div>
+        <input id="blur" type="range" min="0" max="20" value="10">
+      </div>
+      <div class="setting">
+        <div class="setting-name"><span id="particles-label">Частицы</span></div>
+        <div class="choice" id="particle-choice" role="group" aria-labelledby="particles-label"></div>
       </div>
     </div>
   </section>
 
-  <section class="section section-raised" id="features">
+  <section class="section" id="features">
     <div class="section-head reveal">
       <div>
         <h2>Что умеет BR Style</h2>
@@ -1254,11 +1552,11 @@ button {
     <div class="reveal" id="install-panels"></div>
   </section>
 
-  <section class="section section-raised" id="catalog">
+  <section class="section" id="catalog">
     <div class="section-head reveal">
       <div>
         <h2>Каталог скриптов</h2>
-        <p>Здесь собраны все мои скрипты для Tampermonkey.</p>
+        <p>Скрипты для игроков, руководства серверов и технических специалистов. Все ставятся через Tampermonkey.</p>
       </div>
     </div>
     <div class="catalog reveal" id="script-list"></div>
@@ -1284,12 +1582,22 @@ button {
     </div>
   </div>
   <p class="disclaimer">BR Style — фанатский скрипт. Он не является официальным программным обеспечением проекта Black Russia и не связан с его администрацией.</p>
+  <a class="admin-entry" href="#admin">Вход для администратора</a>
 </footer>
 
+<div class="admin" id="admin" hidden></div>
+
 <script>
+const FIREBASE = {
+  apiKey: "",
+  databaseUrl: ""
+};
+
 const SITE_CONFIG = {
   version: "3.7.9",
   author: "Maras",
+  heroTitle: "Расширение для форума Black Russia",
+  heroText: "Меняет оформление форума, добавляет инструменты для игроков, лидеров и КФ и общий чат прямо на странице. Ставится через Tampermonkey.",
   links: {
     install: "https://update.greasyfork.org/scripts/565549/%E2%9C%A8%20Black%20Russia%20Style%20Forum.user.js",
     greasyfork: "https://greasyfork.org/scripts/565549",
@@ -1298,18 +1606,38 @@ const SITE_CONFIG = {
   },
   scripts: [
     {
+      main: true,
       visible: true,
       name: "Black Russia Style Forum",
       description: "Темы и обои, шаблоны ответов для КФ и лидеров, общий чат и магазин декора на форуме Black Russia.",
       tags: ["форум", "оформление", "КФ", "чат"]
     },
     {
-      visible: false,
-      name: "Название нового скрипта",
-      version: "1.0.0",
-      description: "Одно-два предложения о том, что делает скрипт.",
-      tags: ["форум", "инструменты"],
-      url: "https://greasyfork.org/"
+      visible: true,
+      name: "Шаблоны для руководства и тех. специалистов",
+      version: "4.8.9",
+      description: "Готовые ответы по категориям и свои шаблоны. Подставляет приветствие и ник, после ответа закрывает, закрепляет или переносит тему.",
+      tags: ["руководство", "тех. специалисты"],
+      url: "https://update.greasyfork.org/scripts/581422/%E2%9C%A8%20%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%20%D0%A2%D0%B5%D1%85%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2.user.js",
+      page: "https://greasyfork.org/ru/scripts/581422"
+    },
+    {
+      visible: true,
+      name: "Инструменты для логов",
+      version: "1.3.0",
+      description: "Меняет оформление страницы логов, показывает трейды, форматирует и копирует записи.",
+      tags: ["логи", "трейды"],
+      url: "https://update.greasyfork.org/scripts/564051/%E2%9C%A8%20Black%20Russia%20%7C%20%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2.user.js",
+      page: "https://greasyfork.org/ru/scripts/564051"
+    },
+    {
+      visible: true,
+      name: "Шаблоны ответов ЗКА+",
+      version: "1.8",
+      description: "Готовые ответы на форуме для руководства сервера: ГА, ЗГА, КА и ЗКА.",
+      tags: ["руководство сервера", "шаблоны"],
+      url: "https://update.greasyfork.org/scripts/592491/%E2%9C%A8%20Black%20Russia%20templates%20%20%28%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%20%D0%97%D0%9A%D0%90%2B%29.user.js",
+      page: "https://greasyfork.org/ru/scripts/592491"
     }
   ],
   comingSoon: {
@@ -1359,13 +1687,13 @@ const FEATURES = [
     label: "Дизайн форума",
     visual: "screens",
     items: [
-      ["Умная галерея обоев", "Отдельные обои для ПК и для телефона, у каждого экрана своя картинка."],
-      ["Живые градиенты", "Плавно движущийся фон вместо картинки."],
-      ["Стили элементов", "Цвета, скругления и прозрачность для каждого блока форума."],
-      ["Размытие", "Матовое стекло под карточками с настройкой силы."],
-      ["Частицы", "Снег, звёзды, матрица и другие эффекты поверх фона."],
-      ["Слоты", "Сохраните несколько своих вариантов оформления и переключайтесь между ними."],
-      ["Каталог тем", "Готовые темы, которые ставятся в одно нажатие."]
+      ["image", "Умная галерея обоев", "Отдельные обои для ПК и для телефона, у каждого экрана своя картинка."],
+      ["wave", "Живые градиенты", "Плавно движущийся фон вместо картинки."],
+      ["sliders", "Стили элементов", "Цвета, скругления и прозрачность для каждого блока форума."],
+      ["drop", "Размытие", "Матовое стекло под карточками с настройкой силы."],
+      ["snow", "Частицы", "Снег, звёзды, матрица и другие эффекты поверх фона."],
+      ["layers", "Слоты", "Сохраните несколько своих вариантов оформления и переключайтесь между ними."],
+      ["grid", "Каталог тем", "Готовые темы, которые ставятся в одно нажатие."]
     ]
   },
   {
@@ -1373,13 +1701,13 @@ const FEATURES = [
     label: "Инструменты",
     visual: "reply",
     items: [
-      ["Шаблоны КФ и ответы лидеров/АП", "Готовый ответ вставляется в тему одной кнопкой, без копирования из заметок."],
-      ["Таймер срока тем", "Показывает, сколько осталось до конца срока ответа (SLA)."],
-      ["Быстрый перенос", "Перемещает тему в нужный раздел без лишних страниц."],
-      ["Анализ БИО и СИТ", "Помогает проверить РП-биографии и РП-ситуации перед ответом."],
-      ["Быстрые росписи", "Подпись в теме за одно нажатие."],
-      ["Загрузчик скриншотов", "Загружает изображение и вставляет ссылку прямо в сообщение."],
-      ["Музыкальный плеер", "Играет прямо на форуме, отдельная вкладка не нужна."]
+      ["reply", "Шаблоны КФ и ответы лидеров/АП", "Готовый ответ вставляется в тему одной кнопкой, без копирования из заметок."],
+      ["clock", "Таймер срока тем", "Показывает, сколько осталось до конца срока ответа (SLA)."],
+      ["move", "Быстрый перенос", "Перемещает тему в нужный раздел без лишних страниц."],
+      ["search", "Анализ БИО и СИТ", "Помогает проверить РП-биографии и РП-ситуации перед ответом."],
+      ["pen", "Быстрые росписи", "Подпись в теме за одно нажатие."],
+      ["upload", "Загрузчик скриншотов", "Загружает изображение и вставляет ссылку прямо в сообщение."],
+      ["music", "Музыкальный плеер", "Играет прямо на форуме, отдельная вкладка не нужна."]
     ]
   },
   {
@@ -1387,13 +1715,13 @@ const FEATURES = [
     label: "Сообщество и экономика",
     visual: "chat",
     items: [
-      ["Общий чат", "Переписка в реальном времени со всеми, у кого стоит скрипт."],
-      ["Дуэли", "Вызовите другого игрока прямо на форуме."],
-      ["Валюта BRC", "Внутренняя валюта скрипта."],
-      ["Магазин декора", "Украшения для профиля за BRC."],
-      ["Кейсы и лимитки", "Случайные предметы и вещи ограниченного выпуска."],
-      ["Рынок игроков", "Продавайте и покупайте предметы друг у друга."],
-      ["Облачная синхронизация", "Одни и те же настройки на ПК и на телефоне."]
+      ["chat", "Общий чат", "Переписка в реальном времени со всеми, у кого стоит скрипт."],
+      ["swords", "Дуэли", "Вызовите другого игрока прямо на форуме."],
+      ["coin", "Валюта BRC", "Внутренняя валюта скрипта."],
+      ["bag", "Магазин декора", "Украшения для профиля за BRC."],
+      ["box", "Кейсы и лимитки", "Случайные предметы и вещи ограниченного выпуска."],
+      ["swap", "Рынок игроков", "Продавайте и покупайте предметы друг у друга."],
+      ["cloud", "Облачная синхронизация", "Одни и те же настройки на ПК и на телефоне."]
     ]
   }
 ];
@@ -1474,8 +1802,42 @@ const DEMO_THEMES = [
 
 const PARTICLE_MODES = [["none", "Нет"], ["snow", "Снег"], ["stars", "Звёзды"], ["matrix", "Матрица"]];
 
+const ICONS = {
+  image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01",
+  wave: "M3 9c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0",
+  sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
+  drop: "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z",
+  snow: "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9",
+  layers: "M12 4l9 5-9 5-9-5zM3 14l9 5 9-5",
+  grid: "M4 4h7v7H4zM14 4h6v7h-6zM4 14h7v6H4zM14 14h6v6h-6z",
+  reply: "M9 7l-5 5 5 5M4 12h10a6 6 0 0 1 6 6",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  move: "M4 6h6l2 2h8v11H4zM9 13h6M13 11l2 2-2 2",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4",
+  pen: "M4 20l1-4L16 5l3 3L8 19zM13 8l3 3",
+  upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
+  music: "M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z",
+  chat: "M4 5h16v11H10l-5 4v-4H4z",
+  swords: "M5 4l12 12M19 4L7 16M14 19l5-5M10 19l-5-5",
+  coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M9 10h6",
+  bag: "M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0",
+  box: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",
+  swap: "M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3",
+  cloud: "M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"
+};
+
+const CACHE_KEY = "br-style-content";
+const SESSION_KEY = "br-style-admin";
+
+let content = structuredClone(SITE_CONFIG);
+
 const byId = (id) => document.getElementById(id);
-const resolveLink = (target) => SITE_CONFIG.links[target] || target;
+const isWebUrl = (value) => /^https:\/\/[^\s]+$/i.test(value || "");
+const resolveLink = (target) => {
+  const url = Object.hasOwn(content.links, target) ? content.links[target] : target;
+  return isWebUrl(url) ? url : "#top";
+};
+const hasLink = (key) => isWebUrl(content.links[key]);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function create(tag, props = {}, children = []) {
@@ -1493,18 +1855,31 @@ function createLink(label, target, className = "link") {
   return create("a", { class: className, href: resolveLink(target), target: "_blank", rel: "noopener", text: label });
 }
 
+function createIcon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
 function applyConfig() {
+  document.querySelectorAll("[data-text]").forEach((node) => {
+    node.textContent = content[node.dataset.text];
+  });
   document.querySelectorAll("[data-version]").forEach((node) => {
-    node.textContent = `v${SITE_CONFIG.version}`;
+    node.textContent = `v${content.version}`;
   });
   document.querySelectorAll("[data-author]").forEach((node) => {
-    node.textContent = SITE_CONFIG.author;
+    node.textContent = content.author;
   });
   document.querySelectorAll("[data-link]").forEach((node) => {
-    const url = SITE_CONFIG.links[node.dataset.link];
-    node.hidden = !url;
-    if (!url) return;
-    node.href = url;
+    node.hidden = !hasLink(node.dataset.link);
+    if (node.hidden) return;
+    node.href = content.links[node.dataset.link];
     node.target = "_blank";
     node.rel = "noopener";
   });
@@ -1608,14 +1983,18 @@ function drawScene(svg) {
   svg.innerHTML = `<circle class="moon" cx="84" cy="304" r="20" opacity="0.92"/>${skyline("far", 556, 170, 100)}${skyline("near", 562, 90, 120)}<rect class="road" y="560" width="600" height="40"/>${marks}`;
 }
 
-function createScreen(label, className, viewBox) {
+function createSceneSvg(viewBox) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "scene");
   svg.setAttribute("viewBox", viewBox);
   svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
   svg.style.zIndex = "0";
   drawScene(svg);
-  return create("div", { class: className }, [svg, create("span", { text: label })]);
+  return svg;
+}
+
+function createScreen(label, className, viewBox) {
+  return create("div", { class: className }, [createSceneSvg(viewBox), create("span", { text: label })]);
 }
 
 const VISUALS = {
@@ -1640,10 +2019,11 @@ const VISUALS = {
 };
 
 function renderFeatures(category) {
-  return create("div", { class: "bento" }, category.items.map(([title, text], index) => {
-    const tile = create("article", { class: "tile" }, [create("h3", { text: title }), create("p", { text })]);
-    if (index === 0) tile.append(VISUALS[category.visual]());
-    return tile;
+  return create("div", { class: "bento" }, category.items.map(([icon, title, text], index) => {
+    const heading = create("h3", { text: title });
+    const description = create("p", { text });
+    if (index === 0) return create("article", { class: "tile" }, [heading, description, VISUALS[category.visual]()]);
+    return create("article", { class: "tile" }, [createIcon(icon), create("div", {}, [heading, description])]);
   }));
 }
 
@@ -1657,33 +2037,59 @@ function renderGuide(guide) {
   }));
 }
 
-function renderCatalog() {
-  const cards = SITE_CONFIG.scripts.filter((script) => script.visible !== false).map((script) => create("article", { class: "script" }, [
-    create("div", { class: "script-title" }, [
-      create("h3", { text: script.name }),
-      create("span", { class: "badge", text: `v${script.version || SITE_CONFIG.version}` })
-    ]),
+function renderScript(script) {
+  const version = script.main ? content.version : script.version;
+  const page = script.main ? content.links.greasyfork : script.page;
+  const buttonStyle = script.main ? "button-main" : "button-quiet";
+  const actions = create("div", { class: "script-actions" }, [
+    createLink("Установить", script.main ? "install" : script.url, `button ${buttonStyle} button-small`)
+  ]);
+  if (isWebUrl(page)) actions.append(createLink("Подробнее", page));
+
+  const title = create("div", { class: "script-title" }, [create("h3", { text: script.name })]);
+  if (version) title.append(create("span", { class: "badge", text: `v${version}` }));
+  const head = create("div", {}, [title]);
+  if (script.tags.length) {
+    head.append(create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))));
+  }
+
+  return create("article", { class: script.main ? "script script-main" : "script" }, [
+    head,
     create("p", { text: script.description }),
-    create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))),
-    createLink("Установить", script.url || "install", "button button-main button-small")
-  ]));
-  const soon = SITE_CONFIG.comingSoon;
+    actions
+  ]);
+}
+
+function renderCatalog() {
+  const cards = content.scripts.filter((script) => script.visible).map(renderScript);
+  const soon = content.comingSoon;
   if (soon.visible) {
-    const card = create("article", { class: "script script-soon" }, [create("h3", { text: soon.title }), create("p", { text: soon.text })]);
-    if (SITE_CONFIG.links.vkChat) card.append(createLink(soon.button, "vkChat", "button button-quiet button-small"));
+    const card = create("article", { class: "script" }, [
+      create("h3", { text: soon.title }),
+      create("p", { text: soon.text })
+    ]);
+    if (hasLink("vkChat")) {
+      card.append(create("div", { class: "script-actions" }, [createLink(soon.button, "vkChat", "button button-quiet button-small")]));
+    }
     cards.push(card);
   }
-  byId("script-list").append(...cards);
+  byId("script-list").replaceChildren(...cards);
 }
 
 function renderFaq() {
-  byId("faq-list").append(...SITE_CONFIG.faq.map((entry, index) => {
+  byId("faq-list").replaceChildren(...content.faq.map((entry, index) => {
     const answer = create("div", { class: "answer" }, entry.answer.map((text) => create("p", { text })));
-    if (entry.link && SITE_CONFIG.links[entry.link.to]) answer.append(createLink(entry.link.label, entry.link.to));
+    if (entry.link && hasLink(entry.link.to)) answer.append(createLink(entry.link.label, entry.link.to));
     const details = create("details", { name: "faq" }, [create("summary", { text: entry.question }), answer]);
     details.open = index === 0;
     return details;
   }));
+}
+
+function renderContent() {
+  applyConfig();
+  renderCatalog();
+  renderFaq();
 }
 
 function createParticles(canvas) {
@@ -1836,6 +2242,7 @@ function setupDemo() {
 
   const updateBlur = () => {
     demo.style.setProperty("--blur", `${blur.value}px`);
+    blur.style.setProperty("--fill", `${blur.value * 5}%`);
     byId("blur-value").textContent = `${blur.value} px`;
   };
 
@@ -1858,14 +2265,521 @@ function setupReveal() {
   document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
 }
 
-applyConfig();
+function setupSectionHighlight() {
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const link = links.find((item) => item.hash === `#${entry.target.id}`);
+      if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  links.forEach((link) => observer.observe(document.querySelector(link.hash)));
+}
+
+function normalizeContent(source) {
+  const base = structuredClone(SITE_CONFIG);
+  const text = (value, fallback = "") => (typeof value === "string" ? value : fallback);
+  const list = (value, fallback) => (Array.isArray(value) ? value : fallback);
+  const data = source && typeof source === "object" ? source : {};
+  const links = data.links || {};
+  const soon = data.comingSoon || {};
+  return {
+    version: text(data.version, base.version),
+    author: text(data.author, base.author),
+    heroTitle: text(data.heroTitle, base.heroTitle),
+    heroText: text(data.heroText, base.heroText),
+    links: Object.fromEntries(Object.entries(base.links).map(([key, value]) => [key, text(links[key], value)])),
+    scripts: list(data.scripts, base.scripts).map((script) => ({
+      main: script.main === true,
+      visible: script.visible !== false,
+      name: text(script.name),
+      version: text(script.version),
+      description: text(script.description),
+      tags: list(script.tags, []).map(String),
+      url: text(script.url),
+      page: text(script.page)
+    })),
+    comingSoon: {
+      visible: typeof soon.visible === "boolean" ? soon.visible : base.comingSoon.visible,
+      title: text(soon.title, base.comingSoon.title),
+      text: text(soon.text, base.comingSoon.text),
+      button: text(soon.button, base.comingSoon.button)
+    },
+    faq: list(data.faq, base.faq).map((entry) => ({
+      question: text(entry.question),
+      answer: list(entry.answer, []).map(String),
+      link: entry.link ? { label: text(entry.link.label), to: text(entry.link.to) } : null
+    }))
+  };
+}
+
+const storage = {
+  configured: Boolean(FIREBASE.apiKey && FIREBASE.databaseUrl),
+  endpoint: `${FIREBASE.databaseUrl.replace(/\/+$/, "")}/site.json`,
+
+  async load() {
+    const response = await fetch(this.endpoint, { cache: "no-store" });
+    if (!response.ok) throw new Error("load");
+    const record = await response.json();
+    if (!record) return { revision: 0, content: normalizeContent(null) };
+    return { revision: record.revision, content: normalizeContent(JSON.parse(record.json)) };
+  },
+
+  async save(data, revision, token) {
+    const response = await fetch(`${this.endpoint}?auth=${encodeURIComponent(token)}`, {
+      method: "PUT",
+      body: JSON.stringify({ revision: revision + 1, json: JSON.stringify(data) })
+    });
+    if (response.status === 401 || response.status === 403) throw new Error("denied");
+    if (!response.ok) throw new Error("save");
+    return revision + 1;
+  }
+};
+
+const session = {
+  read() {
+    try {
+      return JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    } catch {
+      return null;
+    }
+  },
+
+  write(token, refreshToken, lifetime) {
+    const value = { token, refreshToken, expires: Date.now() + (Number(lifetime) - 120) * 1000 };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(value));
+    return value;
+  },
+
+  clear() {
+    sessionStorage.removeItem(SESSION_KEY);
+  },
+
+  async signIn(email, password) {
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE.apiKey}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, returnSecureToken: true })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || "signin");
+    this.write(data.idToken, data.refreshToken, data.expiresIn);
+  },
+
+  async token() {
+    const current = this.read();
+    if (!current) throw new Error("expired");
+    if (current.expires > Date.now()) return current.token;
+    const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE.apiKey}`, {
+      method: "POST",
+      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: current.refreshToken })
+    });
+    if (!response.ok) throw new Error("expired");
+    const data = await response.json();
+    return this.write(data.id_token, data.refresh_token, data.expires_in).token;
+  }
+};
+
+function readCache() {
+  try {
+    const cached = localStorage.getItem(CACHE_KEY);
+    return cached ? normalizeContent(JSON.parse(cached)) : null;
+  } catch {
+    return null;
+  }
+}
+
+function showContent(next) {
+  content = next;
+  renderContent();
+}
+
+async function loadContent() {
+  content = normalizeContent(null);
+  if (!storage.configured) return renderContent();
+  showContent(readCache() || content);
+  try {
+    const loaded = await storage.load();
+    showContent(loaded.content);
+    localStorage.setItem(CACHE_KEY, JSON.stringify(loaded.content));
+  } catch {
+    return undefined;
+  }
+}
+
+function setupAdmin() {
+  const root = byId("admin");
+  const siteTitle = document.title;
+  const linkLabels = {
+    install: "Установка BR Style",
+    greasyfork: "Страница на GreasyFork",
+    vkAuthor: "ВК автора",
+    vkChat: "Беседа ВК"
+  };
+  const messages = {
+    denied: "У этого аккаунта нет прав на изменение сайта.",
+    expired: "Сессия закончилась. Скопируйте несохранённое и войдите снова.",
+    conflict: "Пока вы редактировали, сайт изменил кто-то другой. Нажмите «Отменить», чтобы загрузить свежую версию."
+  };
+  let draft = null;
+  let revision = 0;
+  let dirty = false;
+  let preview = false;
+  let fieldCount = 0;
+  let activeTab = 0;
+  let status = null;
+  let saveButton = null;
+  let resetButton = null;
+
+  const button = (label, className, action, type = "button") => {
+    const node = create("button", { type, class: `button button-small ${className}`, text: label });
+    if (action) node.addEventListener("click", action);
+    return node;
+  };
+
+  const setStatus = (text) => {
+    status.textContent = text;
+  };
+
+  const updateBar = () => {
+    saveButton.disabled = !dirty || preview;
+    resetButton.disabled = !dirty;
+  };
+
+  const markDirty = () => {
+    dirty = true;
+    showContent(normalizeContent(draft));
+    setStatus(preview ? "Пробный режим: изменения видны только вам" : "Есть несохранённые изменения");
+    updateBar();
+  };
+
+  const field = (label, value, onInput, options = {}) => {
+    fieldCount += 1;
+    const id = `field-${fieldCount}`;
+    const control = create(options.multiline ? "textarea" : "input", { id, ...options.attributes });
+    control.value = value;
+    if (options.rule) control.dataset.rule = options.rule;
+    control.addEventListener("input", () => {
+      control.removeAttribute("aria-invalid");
+      control.parentElement.querySelector(".error")?.remove();
+      onInput(control.value);
+      markDirty();
+    });
+    const parts = [create("label", { for: id, text: label }), control];
+    if (options.hint) parts.push(create("small", { text: options.hint }));
+    return create("div", { class: "field" }, parts);
+  };
+
+  const urlField = (label, value, onInput, required = false) => field(label, value, (next) => onInput(next.trim()), {
+    rule: required ? "url-required" : "url",
+    attributes: { type: "url", inputmode: "url", placeholder: "https://" }
+  });
+
+  const checkbox = (label, checked, onChange) => {
+    const input = create("input", { type: "checkbox" });
+    input.checked = checked;
+    input.addEventListener("change", () => {
+      onChange(input.checked);
+      markDirty();
+    });
+    return create("label", { class: "check" }, [input, label]);
+  };
+
+  const select = (label, value, options, onChange) => {
+    fieldCount += 1;
+    const id = `field-${fieldCount}`;
+    const control = create("select", { id }, options.map(([key, text]) => create("option", { value: key, text })));
+    control.value = value;
+    control.addEventListener("change", () => {
+      onChange(control.value);
+      markDirty();
+    });
+    return create("div", { class: "field" }, [create("label", { for: id, text: label }), control]);
+  };
+
+  const listEditor = (items, options) => {
+    const host = create("div");
+    const draw = (openIndex = -1) => {
+      const change = (action, nextOpen) => () => {
+        action();
+        markDirty();
+        draw(nextOpen);
+      };
+      const entries = items.map((item, index) => {
+        const title = create("strong", { text: options.title(item) });
+        const note = create("span", { text: options.note(item) });
+        const refresh = () => {
+          title.textContent = options.title(item);
+          note.textContent = options.note(item);
+        };
+        const actions = create("div", { class: "entry-actions" });
+        if (index > 0) {
+          actions.append(button("Выше", "button-quiet", change(() => items.splice(index - 1, 0, items.splice(index, 1)[0]), index - 1)));
+        }
+        if (index < items.length - 1) {
+          actions.append(button("Ниже", "button-quiet", change(() => items.splice(index + 1, 0, items.splice(index, 1)[0]), index + 1)));
+        }
+        if (!item.main) actions.append(button("Удалить", "button-danger", change(() => items.splice(index, 1), -1)));
+        const details = create("details", { class: "entry" }, [
+          create("summary", {}, [title, note]),
+          create("div", { class: "fields" }, [...options.fields(item), actions])
+        ]);
+        details.open = index === openIndex;
+        details.addEventListener("input", refresh);
+        details.addEventListener("change", refresh);
+        return details;
+      });
+      host.replaceChildren(
+        create("div", { class: "entries" }, entries),
+        button(options.addLabel, "button-quiet", change(() => items.push(options.create()), items.length))
+      );
+    };
+    draw();
+    return host;
+  };
+
+  const tabs = [
+    {
+      id: "admin-main",
+      label: "Основное",
+      render: () => create("div", { class: "fields" }, [
+        field("Версия BR Style", draft.version, (value) => { draft.version = value.trim(); }, { rule: "required", hint: "Только цифры и точки, например 3.7.9. Обновится везде на сайте." }),
+        field("Автор", draft.author, (value) => { draft.author = value; }, { rule: "required" }),
+        field("Заголовок первого экрана", draft.heroTitle, (value) => { draft.heroTitle = value; }, { rule: "required" }),
+        field("Текст под заголовком", draft.heroText, (value) => { draft.heroText = value; }, { multiline: true })
+      ])
+    },
+    {
+      id: "admin-links",
+      label: "Ссылки",
+      render: () => create("div", { class: "fields" }, Object.entries(linkLabels).map(([key, label]) => (
+        urlField(label, draft.links[key], (value) => { draft.links[key] = value; }, key === "install")
+      )))
+    },
+    {
+      id: "admin-scripts",
+      label: "Скрипты",
+      render: () => create("div", { class: "fields" }, [
+        listEditor(draft.scripts, {
+          addLabel: "Добавить скрипт",
+          title: (script) => script.name || "Новый скрипт",
+          note: (script) => (script.visible ? (script.main ? "главный" : script.version) : "скрыт"),
+          create: () => ({ main: false, visible: true, name: "", version: "", description: "", tags: [], url: "", page: "" }),
+          fields: (script) => [
+            checkbox("Показывать на сайте", script.visible, (value) => { script.visible = value; }),
+            field("Название", script.name, (value) => { script.name = value; }, { rule: "required" }),
+            field("Описание", script.description, (value) => { script.description = value; }, { multiline: true }),
+            field("Теги", script.tags.join(", "), (value) => { script.tags = value.split(",").map((tag) => tag.trim()).filter(Boolean); }, { hint: "Через запятую" }),
+            ...(script.main ? [create("small", { text: "Версия и ссылки этого скрипта меняются во вкладках «Основное» и «Ссылки»." })] : [
+              field("Версия", script.version, (value) => { script.version = value.trim(); }),
+              urlField("Ссылка на установку (.user.js)", script.url, (value) => { script.url = value; }, true),
+              urlField("Страница на GreasyFork", script.page, (value) => { script.page = value; })
+            ])
+          ]
+        }),
+        create("h2", { text: "Блок «Скоро»" }),
+        checkbox("Показывать на сайте", draft.comingSoon.visible, (value) => { draft.comingSoon.visible = value; }),
+        field("Заголовок", draft.comingSoon.title, (value) => { draft.comingSoon.title = value; }),
+        field("Текст", draft.comingSoon.text, (value) => { draft.comingSoon.text = value; }, { multiline: true }),
+        field("Кнопка", draft.comingSoon.button, (value) => { draft.comingSoon.button = value; })
+      ])
+    },
+    {
+      id: "admin-faq",
+      label: "FAQ",
+      render: () => listEditor(draft.faq, {
+        addLabel: "Добавить вопрос",
+        title: (entry) => entry.question || "Новый вопрос",
+        note: () => "",
+        create: () => ({ question: "", answer: [], link: null }),
+        fields: (entry) => [
+          field("Вопрос", entry.question, (value) => { entry.question = value; }, { rule: "required" }),
+          field("Ответ", entry.answer.join("\n"), (value) => { entry.answer = value.split("\n").map((line) => line.trim()).filter(Boolean); }, { multiline: true, hint: "Каждая строка станет отдельным абзацем" }),
+          select("Ссылка под ответом", entry.link?.to || "", [["", "Без ссылки"], ...Object.entries(linkLabels)], (value) => {
+            entry.link = value ? { to: value, label: linkLabels[value] } : null;
+          })
+        ]
+      })
+    }
+  ];
+
+  const validate = () => {
+    root.querySelectorAll(".field .error").forEach((node) => node.remove());
+    let first = null;
+    root.querySelectorAll("[data-rule]").forEach((control) => {
+      const value = control.value.trim();
+      const rule = control.dataset.rule;
+      let message = "";
+      if (rule === "required" && !value) message = "Заполните это поле";
+      if (rule === "url-required" && !value) message = "Вставьте ссылку";
+      if (rule.startsWith("url") && value && !isWebUrl(value)) message = "Ссылка должна начинаться с https://";
+      control.toggleAttribute("aria-invalid", false);
+      if (!message) return;
+      control.setAttribute("aria-invalid", "true");
+      control.after(create("span", { class: "error", text: message }));
+      first ||= control;
+    });
+    if (!first) return true;
+    const panel = first.closest("[role=tabpanel]");
+    byId(panel.getAttribute("aria-labelledby")).click();
+    const entry = first.closest("details");
+    if (entry) entry.open = true;
+    first.focus();
+    setStatus("Проверьте выделенное поле");
+    return false;
+  };
+
+  const save = async () => {
+    if (!validate()) return;
+    saveButton.disabled = true;
+    setStatus("Сохраняю…");
+    const snapshot = JSON.stringify(draft);
+    try {
+      const token = await session.token();
+      const latest = await storage.load();
+      if (latest.revision !== revision) throw new Error("conflict");
+      const data = normalizeContent(JSON.parse(snapshot));
+      revision = await storage.save(data, revision, token);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+      dirty = JSON.stringify(draft) !== snapshot;
+      setStatus(dirty ? "Есть несохранённые изменения" : "Сохранено, сайт обновлён");
+    } catch (error) {
+      setStatus(messages[error.message] || "Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.");
+    }
+    updateBar();
+  };
+
+  const openEditor = async (message) => {
+    if (preview) {
+      draft = normalizeContent(null);
+    } else {
+      root.replaceChildren(create("p", { class: "admin-top", text: "Загружаю…" }));
+      try {
+        const loaded = await storage.load();
+        draft = loaded.content;
+        revision = loaded.revision;
+      } catch {
+        root.replaceChildren(create("div", { class: "admin-login" }, [
+          create("h1", { text: "Не удалось загрузить данные" }),
+          create("p", { text: "Проверьте интернет и попробуйте ещё раз." }),
+          button("Повторить", "button-main", () => openEditor())
+        ]));
+        return;
+      }
+    }
+    dirty = false;
+    showContent(normalizeContent(draft));
+    drawEditor();
+    setStatus(message || (preview ? "Пробный режим: сохранить нельзя" : "Изменений нет"));
+    updateBar();
+  };
+
+  const drawEditor = () => {
+    const tabList = create("div", { class: "tabs", role: "tablist", "aria-label": "Разделы панели" });
+    const panels = create("div");
+    status = create("p", { role: "status" });
+    saveButton = button("Сохранить", "button-main", save);
+    resetButton = button("Отменить", "button-quiet", () => openEditor("Изменения отменены"));
+    const top = create("div", { class: "admin-top" }, [
+      create("h1", { text: "Редактор сайта" }),
+      create("div", { class: "entry-actions" }, [
+        create("a", { class: "button button-small button-quiet", href: "#top", text: "На сайт" }),
+        button("Выйти", "button-quiet", signOut)
+      ])
+    ]);
+    root.replaceChildren(top, tabList, panels, create("div", { class: "save-bar" }, [status, create("div", {}, [resetButton, saveButton])]));
+    setupTabs(tabList, panels, tabs, (tab) => tab.render(), activeTab);
+    tabList.addEventListener("click", (event) => {
+      const index = [...tabList.children].indexOf(event.target);
+      if (index >= 0) activeTab = index;
+    });
+  };
+
+  const signOut = () => {
+    if (dirty && !preview) {
+      setStatus("Сначала сохраните или отмените изменения");
+      return;
+    }
+    session.clear();
+    preview = false;
+    draft = null;
+    dirty = false;
+    loadContent();
+    drawLogin();
+  };
+
+  const drawLogin = () => {
+    if (!storage.configured) {
+      root.replaceChildren(create("div", { class: "admin-login" }, [
+        create("h1", { text: "Панель ещё не подключена" }),
+        create("p", { text: "Чтобы вход и сохранение заработали, нужно подключить базу Firebase. Посмотреть редактор можно уже сейчас." }),
+        button("Попробовать без сохранения", "button-main", () => {
+          preview = true;
+          openEditor();
+        }),
+        create("a", { class: "link", href: "#top", text: "Вернуться на сайт" })
+      ]));
+      return;
+    }
+    const email = create("input", { id: "admin-email", type: "email", autocomplete: "username", required: "" });
+    const password = create("input", { id: "admin-password", type: "password", autocomplete: "current-password", required: "" });
+    const error = create("p", { class: "error", role: "alert" });
+    const submit = button("Войти", "button-main", null, "submit");
+    const form = create("form", { class: "admin-login" }, [
+      create("h1", { text: "Вход для администратора" }),
+      create("div", { class: "field" }, [create("label", { for: "admin-email", text: "Логин (почта)" }), email]),
+      create("div", { class: "field" }, [create("label", { for: "admin-password", text: "Пароль" }), password]),
+      error,
+      submit,
+      create("a", { class: "link", href: "#top", text: "Вернуться на сайт" })
+    ]);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      error.textContent = "";
+      try {
+        await session.signIn(email.value.trim(), password.value);
+        await openEditor();
+      } catch (failure) {
+        const code = failure.message;
+        if (/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code)) error.textContent = "Неверный логин или пароль.";
+        else if (/TOO_MANY/.test(code)) error.textContent = "Слишком много попыток. Подождите немного.";
+        else if (/USER_DISABLED/.test(code)) error.textContent = "Этот аккаунт отключён.";
+        else error.textContent = "Не удалось войти. Проверьте интернет и попробуйте ещё раз.";
+        submit.disabled = false;
+      }
+    });
+    root.replaceChildren(form);
+  };
+
+  const route = () => {
+    const open = location.hash === "#admin";
+    document.body.classList.toggle("admin-open", open);
+    root.hidden = !open;
+    document.title = open ? "Редактор сайта BR Style" : siteTitle;
+    if (!open) return;
+    scrollTo(0, 0);
+    if (draft) return;
+    if (storage.configured && session.read()) openEditor();
+    else drawLogin();
+  };
+
+  addEventListener("hashchange", route);
+  addEventListener("beforeunload", (event) => {
+    if (dirty && !preview) event.preventDefault();
+  });
+  route();
+}
+
+loadContent();
 setupMenu();
 setupTabs(byId("feature-tabs"), byId("feature-panels"), FEATURES, renderFeatures);
 setupTabs(byId("install-tabs"), byId("install-panels"), INSTALL_GUIDES, renderGuide, /Android/i.test(navigator.userAgent) ? 1 : 0);
-renderCatalog();
-renderFaq();
 setupDemo();
 setupReveal();
+setupSectionHighlight();
+setupAdmin();
 </script>
 </body>
 </html>
