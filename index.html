@@ -30,6 +30,13 @@
   --red-hover: #c9183f;
   --rose: #fb7185;
   --tint: rgba(225, 29, 72, 0.16);
+  --accent: #e11d48;
+  --accent-text: #fb7185;
+  --accent-ink: #fff;
+  --sky-top: #14070d;
+  --sky-low: #5d1428;
+  --far: #35101c;
+  --near: #14080d;
   --ok: #7cc79a;
   --wait: #d9b26a;
   --r-outer: 16px;
@@ -80,17 +87,17 @@ p {
 }
 
 h1 {
-  font-size: clamp(32px, 4vw, 50px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(36px, 5.2vw, 68px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
 }
 
 h2 {
-  font-size: clamp(24px, 2.4vw, 30px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
 }
 
 h3 {
@@ -141,7 +148,7 @@ button {
 }
 
 .section {
-  padding: 0 var(--gutter) clamp(56px, 6vw, 80px);
+  padding: 0 var(--gutter) clamp(60px, 7.5vw, 104px);
 }
 
 .section-head {
@@ -295,109 +302,6 @@ button {
 
 .nav a[aria-current] {
   color: var(--rose);
-}
-
-.menu-button {
-  display: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  padding: 0;
-}
-
-.menu-button svg {
-  width: 20px;
-  height: 20px;
-}
-
-.menu-button path {
-  transition: transform var(--fast);
-  transform-origin: center;
-}
-
-.menu-button[aria-expanded="true"] path:first-child {
-  transform: translateY(4px) rotate(45deg);
-}
-
-.menu-button[aria-expanded="true"] path:last-child {
-  transform: translateY(-4px) rotate(-45deg);
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 72px);
-  padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(56px, 6vw, 80px);
-}
-
-.hero-text {
-  max-width: 48ch;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.hero-note {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.demo {
-  --accent: #e11d48;
-  --accent-ink: #fff;
-  --sky-top: #14070d;
-  --sky-low: #5d1428;
-  --far: #35101c;
-  --near: #14080d;
-  --blur: 10px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-outer);
-  background: var(--surface);
-  box-shadow: var(--shine);
-}
-
-.demo-head {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.demo-note {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.demo-head svg {
-  width: 18px;
-  height: 18px;
-}
-
-.preview {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  container-type: inline-size;
-  padding: 0 14px 64px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(var(--sky-top), var(--sky-low) 88%);
 }
 
 .scene, .particles {
@@ -636,7 +540,7 @@ button {
   white-space: nowrap;
 }
 
-@container (max-width: 520px) {
+@container (max-width: 500px) {
   .xf-nav .xf-extra {
     display: none;
   }
@@ -652,91 +556,6 @@ button {
   .xf-latest {
     display: none;
   }
-}
-
-.setting {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  align-items: center;
-  gap: 4px 16px;
-  min-height: 56px;
-  padding: 6px 16px;
-}
-
-.setting + .setting {
-  border-top: 1px solid var(--line);
-}
-
-.setting-name {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.setting-name output {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.swatches {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 -6px;
-}
-
-.swatch {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-}
-
-.swatch::before {
-  content: "";
-  width: 28px;
-  height: 28px;
-  border-radius: var(--r-control);
-  background: linear-gradient(135deg, var(--a) 49%, var(--b) 51%);
-  transition: box-shadow var(--fast);
-}
-
-.swatch:hover::before {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-strong);
-}
-
-.swatch[aria-pressed="true"]::before {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
-}
-
-.setting input {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: linear-gradient(90deg, var(--red) var(--fill, 50%), var(--hover) var(--fill, 50%)) center / 100% 4px no-repeat;
-  cursor: pointer;
-}
-
-.setting input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--text);
-}
-
-.setting input::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--text);
 }
 
 .choice, .tabs {
@@ -768,7 +587,7 @@ button {
   background: var(--tint);
 }
 
-.choice button[aria-pressed="true"], .tabs button[aria-selected="true"] {
+.choice button[aria-pressed="true"], .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] {
   background: var(--red);
   color: #fff;
 }
@@ -795,7 +614,640 @@ button {
   stroke-linejoin: round;
 }
 
-.bento, .install, .catalog, #faq-list {
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(80vh, 720px);
+  padding: 36px var(--gutter) 216px;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 92%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(transparent 78%, var(--bg) 99%),
+    linear-gradient(90deg, rgba(9, 11, 16, 0.94), rgba(9, 11, 16, 0.78) 34%, rgba(9, 11, 16, 0) 68%);
+}
+
+.city, .sky {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.city .far {
+  fill: var(--far);
+  opacity: 0.55;
+}
+
+.city .mid {
+  fill: var(--far);
+}
+
+.city .near {
+  fill: var(--near);
+}
+
+.city .panel {
+  fill: var(--far);
+  opacity: 0.5;
+}
+
+.city .moon {
+  fill: #f6e9da;
+}
+
+.city .street {
+  fill: #0c0e14;
+}
+
+.city .snow {
+  fill: #cfd6e2;
+  opacity: 0.2;
+}
+
+.city .mark {
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.car {
+  position: absolute;
+  z-index: -2;
+  bottom: 4.2%;
+  left: 0;
+  width: 236px;
+  animation: drive 26s linear infinite;
+}
+
+.car-back {
+  bottom: 8.6%;
+  width: 196px;
+  animation: drive-back 34s linear -12s infinite;
+}
+
+.hero-paused .car {
+  animation-play-state: paused;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-260px);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+@keyframes drive-back {
+  from {
+    transform: translateX(calc(100vw + 40px)) scaleX(-1);
+  }
+
+  to {
+    transform: translateX(-260px) scaleX(-1);
+  }
+}
+
+.hero-copy {
+  max-width: 660px;
+}
+
+.hero-text {
+  max-width: 46ch;
+  margin-top: 20px;
+  color: #c6cbd7;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero-actions .button {
+  min-height: 52px;
+  padding-inline: 24px;
+  font-size: 16px;
+}
+
+.hero-actions .button-quiet {
+  background: rgba(9, 11, 16, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.55);
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 20px;
+  color: #c6cbd7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-facts .installs {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.hero-facts .icon {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  stroke: var(--rose);
+}
+
+.hero-facts li:has([hidden]) {
+  display: none;
+}
+
+.catalog-section {
+  position: relative;
+  z-index: 1;
+  margin-top: -124px;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.script {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  box-shadow: var(--shine);
+  transition: border-color var(--fast);
+}
+
+.script:hover {
+  border-color: var(--line-strong);
+}
+
+.script-top {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.script-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-inner);
+  background: var(--hover);
+}
+
+.script-icon .icon {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  stroke: var(--text);
+}
+
+.script-icon > svg:not(.icon) {
+  width: 100%;
+  height: 100%;
+}
+
+.script h3 {
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.script-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.installs {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.script-text {
+  color: #b9bfcc;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  padding: 2px 9px;
+  border-radius: var(--r-small);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.script-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: auto;
+}
+
+.script-actions .button {
+  flex: 1;
+  min-height: 44px;
+}
+
+.script-main {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: 14px 40px;
+  padding: 26px 28px;
+  border-color: rgba(251, 113, 133, 0.34);
+  background: var(--surface-2);
+}
+
+.script-main:hover {
+  border-color: rgba(251, 113, 133, 0.6);
+}
+
+.script-main .script-top {
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+
+.script-main .script-icon {
+  width: 60px;
+  height: 60px;
+  background: none;
+}
+
+.script-main h3 {
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.script-main .script-text {
+  max-width: 68ch;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.script-main .tags li {
+  background: var(--hover);
+}
+
+.script-main .script-actions {
+  flex-direction: column;
+  align-items: stretch;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  gap: 4px;
+  margin: 0;
+}
+
+.script-main .script-actions .button {
+  flex: none;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.script-main .script-actions .link {
+  justify-content: center;
+}
+
+.script-soon {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+  gap: 12px 24px;
+  padding: 14px 20px;
+  background: none;
+  box-shadow: none;
+}
+
+.script-soon p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo {
+  --blur: 10px;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+}
+
+.demo-controls {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+}
+
+.setting {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.setting + .setting {
+  border-top: 1px solid var(--line);
+}
+
+.setting-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.setting-name output {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px 6px 7px;
+  border-radius: var(--r-control);
+  background: var(--surface-2);
+  color: #d3d7e0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--fast), box-shadow var(--fast);
+}
+
+.swatch::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-small);
+  background: linear-gradient(135deg, var(--a) 49%, var(--b) 51%);
+}
+
+.swatch:hover {
+  background: var(--hover);
+}
+
+.swatch[aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--rose);
+  color: #fff;
+}
+
+.preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 500px;
+  padding: 0 clamp(14px, 3vw, 32px) 90px;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 88%);
+}
+
+.xf {
+  container-type: inline-size;
+}
+
+.preview-phone .xf {
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.preview-phone .xf-nav {
+  margin-inline: 0;
+}
+
+.install-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.picker {
+  position: sticky;
+  top: calc(var(--header) + 16px);
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  box-shadow: var(--shine);
+}
+
+.picker h3 {
+  margin-bottom: 8px;
+}
+
+.picker .tabs button {
+  flex: 1;
+}
+
+.browsers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.browsers button {
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: var(--r-control);
+  background: var(--surface-2);
+  color: #d3d7e0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color var(--fast), box-shadow var(--fast);
+}
+
+.browsers button:hover {
+  background: var(--hover);
+}
+
+.browsers button[aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--rose);
+  color: #fff;
+}
+
+.picker-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 20px;
+  counter-increment: step;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-control);
+  background: var(--hover);
+  font-weight: 700;
+}
+
+.steps h3 {
+  font-size: 16px;
+}
+
+.steps p {
+  margin-top: 2px;
+  color: #b9bfcc;
+  font-size: 15px;
+}
+
+.consent {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.consent a {
+  color: var(--rose);
+  text-decoration-color: rgba(251, 113, 133, 0.5);
+  text-underline-offset: 4px;
+}
+
+.ask {
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-outer);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shine), 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.ask::backdrop {
+  background: rgba(5, 6, 10, 0.72);
+}
+
+.ask h2 {
+  font-size: 22px;
+}
+
+.ask p {
+  margin: 8px 0 18px;
+  color: #b9bfcc;
+}
+
+.ask .consent {
+  margin: 14px 0 0;
+}
+
+.ask-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.dock {
+  display: none;
+}
+
+.demo input[type="range"] {
+  width: 100%;
+  accent-color: var(--red);
+}
+
+.script .badge {
+  background: var(--hover);
+}
+
+@media (min-width: 601px) {
+  .city {
+    top: auto;
+    bottom: 96px;
+    height: calc(100% - 96px);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 97px;
+    background: #0c0e14;
+  }
+
+  .hero .car {
+    bottom: 124px;
+  }
+
+  .hero .car-back {
+    bottom: 150px;
+  }
+}
+
+.bento, .demo, .steps, #faq-list {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-outer);
@@ -950,118 +1402,6 @@ button {
   background: var(--red);
 }
 
-.install {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  counter-reset: step;
-}
-
-.install li {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  column-gap: 10px;
-  padding: 20px 20px 10px;
-  counter-increment: step;
-}
-
-.install li + li {
-  border-left: 1px solid var(--line);
-}
-
-.install li::before {
-  content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--r-small);
-  background: var(--hover);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.install h3 {
-  line-height: 24px;
-}
-
-.install p, .install .links {
-  grid-column: 1 / -1;
-}
-
-.install p {
-  margin: 10px 0 8px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.script {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 232px;
-  align-items: center;
-  gap: 8px 32px;
-  padding: 16px 20px;
-}
-
-.script + .script {
-  border-top: 1px solid var(--line);
-}
-
-.script-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-}
-
-.script h3 {
-  overflow-wrap: anywhere;
-}
-
-.script > p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.installs {
-  margin-top: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.script-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.script-main {
-  padding-block: 24px;
-  background: var(--surface-2);
-}
-
-.script-main h3 {
-  font-size: 20px;
-  letter-spacing: -0.02em;
-}
-
-.script-main > p {
-  color: var(--text);
-  font-size: 15px;
-}
-
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
@@ -1165,16 +1505,6 @@ button {
   font-size: 13px;
 }
 
-.hero-note a {
-  color: var(--rose);
-  text-decoration-color: rgba(251, 113, 133, 0.5);
-  text-underline-offset: 4px;
-}
-
-.hero-note + .hero-note {
-  margin-top: 4px;
-}
-
 .terms {
   padding: clamp(24px, 4vw, 48px) var(--gutter) clamp(56px, 6vw, 80px);
 }
@@ -1248,6 +1578,7 @@ button {
 .admin-open .header,
 .admin-open main,
 .admin-open .footer,
+.admin-open .dock,
 .admin-open .skip {
   display: none;
 }
@@ -1481,41 +1812,6 @@ button {
 }
 
 @media (max-width: 1000px) {
-  .header .button {
-    margin-left: auto;
-  }
-
-  .menu-button {
-    display: grid;
-  }
-
-  .nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    display: none;
-    flex-direction: column;
-    padding: 4px var(--gutter) 12px;
-    border-bottom: 1px solid var(--line);
-    background: var(--surface);
-  }
-
-  .nav.open {
-    display: flex;
-  }
-
-  .nav a {
-    min-height: 46px;
-    padding: 0;
-    color: var(--text);
-    font-size: 15px;
-  }
-
-  .nav a + a {
-    border-top: 1px solid var(--line);
-  }
-
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
@@ -1534,31 +1830,110 @@ button {
     border-left: 0;
   }
 
-  .install {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .demo, .install-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .install li:nth-child(3) {
-    border-left: 0;
+  .preview {
+    order: -1;
+    min-height: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .install li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
+  .demo-controls {
+    border-right: 0;
   }
 
-  .script {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .view-setting {
+    display: none;
   }
 
-  .script > p {
-    grid-row: 2;
-    grid-column: 1 / -1;
+  .swatches {
+    display: flex;
+    overflow-x: auto;
+    margin: 0 -18px;
+    padding: 2px 18px 6px;
+    scrollbar-width: none;
+  }
+
+  .swatch {
+    flex: none;
+    padding-right: 14px;
+  }
+
+  .picker {
+    position: static;
+  }
+
+  .browsers {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 }
 
 @media (max-width: 860px) {
-  .hero, .faq, .terms-list section {
+  .nav {
+    display: none;
+  }
+
+  .header .button {
+    margin-left: auto;
+  }
+
+  .faq, .terms-list section {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dock {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line-strong);
+    background: rgba(13, 16, 25, 0.97);
+  }
+
+  .dock a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 58px;
+    color: #b9bfcc;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color var(--fast);
+  }
+
+  .dock .icon {
+    margin: 0;
+    stroke: currentColor;
+  }
+
+  .dock a[aria-current] {
+    color: var(--rose);
+  }
+
+  .footer {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 760px) {
+  .script-main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  .script-main .script-actions {
+    grid-row: auto;
+    grid-column: 1;
   }
 }
 
@@ -1568,27 +1943,81 @@ button {
   }
 
   .hero {
-    gap: 28px;
-    padding-top: 28px;
+    justify-content: start;
+    min-height: 0;
+    padding: 30px var(--gutter) 206px;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(transparent 84%, var(--bg) 99%),
+      linear-gradient(rgba(9, 11, 16, 0.84), rgba(9, 11, 16, 0.72) 56%, rgba(9, 11, 16, 0) 82%);
+  }
+
+  .city {
+    top: auto;
+    height: 410px;
   }
 
   .hero-text {
-    margin-top: 12px;
+    margin-top: 14px;
     font-size: 16px;
   }
 
+  .hero-actions {
+    margin-top: 22px;
+  }
+
   .hero-actions .button {
-    width: 100%;
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
-  .setting {
+  .hero-facts {
+    margin-top: 16px;
+  }
+
+  .car {
+    bottom: 58px;
+    width: 176px;
+  }
+
+  .car-back {
+    bottom: 74px;
+    width: 146px;
+  }
+
+  .catalog-section {
+    margin-top: -52px;
+  }
+
+  .catalog {
     grid-template-columns: minmax(0, 1fr);
-    padding: 10px 14px;
+    gap: 10px;
   }
 
-  .setting-name {
-    display: flex;
-    justify-content: space-between;
+  .script {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .script-main {
+    padding: 18px;
+  }
+
+  .script-main .script-top {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .script-main .script-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .script-soon .button {
+    width: 100%;
   }
 
   .tabs {
@@ -1600,7 +2029,11 @@ button {
     padding: 4px 6px;
   }
 
-  .bento, .install {
+  .preview {
+    padding-bottom: 70px;
+  }
+
+  .bento {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1613,35 +2046,14 @@ button {
     padding: 16px;
   }
 
-  .install li {
-    padding: 16px 16px 6px;
-  }
-
-  .install li:nth-child(n + 2) {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
-  .install p, .install .links {
-    grid-column: 2;
-  }
-
-  .install p {
-    margin: 4px 0 2px;
-  }
-
-  .script {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+  .steps li {
+    grid-template-columns: 34px minmax(0, 1fr);
     padding: 16px;
   }
 
-  .script > p {
-    grid-row: auto;
-  }
-
-  .script-actions .button {
-    flex: 1;
+  .steps .button {
+    grid-column: 2;
+    margin-top: 8px;
   }
 
   .terms-list section {
@@ -1665,12 +2077,6 @@ button {
   }
 }
 
-@media (max-width: 380px) {
-  .brand .badge {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1683,6 +2089,14 @@ button {
 
   .js .reveal {
     opacity: 1;
+  }
+
+  .car {
+    transform: translateX(62vw);
+  }
+
+  .car-back {
+    display: none;
   }
 }
 </style>
@@ -1698,36 +2112,66 @@ button {
       <span class="badge" data-version></span>
     </a>
     <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#catalog">Каталог скриптов</a>
+      <a href="#themes">Темы</a>
       <a href="#features">Возможности</a>
       <a href="#install">Установка</a>
-      <a href="#catalog">Каталог скриптов</a>
       <a href="#faq">FAQ</a>
       <a data-link="vkChat">Беседа ВК</a>
     </nav>
-    <a class="button button-main button-small" data-link="install">Установить</a>
-    <button class="menu-button" id="menu-button" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14"/><path d="M3 14h14"/></svg>
-    </button>
+    <a class="button button-main button-small" data-link="install" data-install>Установить</a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div>
+    <svg class="city" id="city" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+    <svg class="car car-back" viewBox="0 0 236 46" aria-hidden="true"></svg>
+    <svg class="car" viewBox="0 0 236 46" aria-hidden="true"></svg>
+    <div class="hero-copy">
       <h1 data-text="heroTitle"></h1>
       <p class="hero-text" data-text="heroText"></p>
       <div class="hero-actions">
-        <a class="button button-main" data-link="install">Установить скрипт</a>
-        <a class="button button-quiet" href="#install">Как установить (ПК и Android)</a>
+        <a class="button button-main" data-link="install" data-install>Установить скрипт</a>
+        <a class="button button-quiet" href="#install">Как установить</a>
       </div>
-      <p class="hero-note">Версия <span data-version></span>. Работает на ПК и телефоне.</p>
-      <p class="hero-note">Устанавливая скрипт, вы принимаете <a href="#terms">пользовательское соглашение</a>.</p>
-      <noscript><p class="hero-note">Для просмотра сайта включите JavaScript.</p></noscript>
+      <ul class="hero-facts" id="hero-facts"></ul>
+      <noscript><p class="hero-text">Для просмотра сайта включите JavaScript.</p></noscript>
     </div>
+  </section>
 
-    <div class="demo" id="demo" role="group" aria-label="Интерактивный пример оформления форума">
-      <div class="demo-head"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e11d48"/><path d="M10 7v18M10 8h7a4 4 0 0 1 0 8h-7m0 0h8a4.5 4.5 0 0 1 0 9h-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg><span>BR Style</span><span class="demo-note">Пример</span><span class="badge" data-version></span></div>
-      <div class="preview">
+  <section class="section catalog-section" id="catalog" aria-label="Каталог скриптов">
+    <div class="catalog" id="script-list"></div>
+  </section>
+
+  <section class="section" id="themes">
+    <div class="section-head reveal">
+      <div>
+        <h2>Примерьте тему на форум</h2>
+        <p>Выберите оформление и посмотрите, как изменится список тем. В самом скрипте тем и настроек больше.</p>
+      </div>
+    </div>
+    <div class="demo reveal" id="demo" role="group" aria-label="Интерактивный пример оформления форума">
+      <div class="demo-controls">
+        <div class="setting">
+          <div class="setting-name"><span>Тема</span><output id="theme-name"></output></div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="setting">
+          <div class="setting-name"><label for="blur">Размытие</label><output id="blur-value" for="blur">10 px</output></div>
+          <input id="blur" type="range" min="0" max="20" value="10">
+        </div>
+        <div class="setting">
+          <div class="setting-name"><span id="particles-label">Частицы</span></div>
+          <div class="choice" id="particle-choice" role="group" aria-labelledby="particles-label"></div>
+        </div>
+        <div class="setting view-setting">
+          <div class="setting-name"><span id="view-label">Экран</span></div>
+          <div class="choice" id="view-choice" role="group" aria-labelledby="view-label"></div>
+        </div>
+      </div>
+      <div class="preview" id="preview">
         <svg class="scene" data-scene viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
         <canvas class="particles" id="particles" aria-hidden="true"></canvas>
         <div class="xf">
@@ -1754,20 +2198,20 @@ button {
               <div class="xf-stats"><span>Ответы: <b>2</b></span><span>Просмотры: <b>73</b></span></div>
               <div class="xf-latest"><span><span>Вчера в 22:30</span><span class="xf-name">Лидер</span></span><span class="xf-avatar" aria-hidden="true">Л</span></div>
             </div>
+            <div class="xf-row">
+              <span class="xf-avatar" aria-hidden="true">Г</span>
+              <div><span class="xf-title"><span class="xf-label xf-label-ok">Одобрено</span>Жалоба | SK</span><span class="xf-parts">Автор 4 · Вчера в 18:02</span></div>
+              <div class="xf-stats"><span>Ответы: <b>3</b></span><span>Просмотры: <b>91</b></span></div>
+              <div class="xf-latest"><span><span>Вчера в 20:47</span><span class="xf-name">Куратор</span></span><span class="xf-avatar" aria-hidden="true">К</span></div>
+            </div>
+            <div class="xf-row">
+              <span class="xf-avatar" aria-hidden="true">Д</span>
+              <div><span class="xf-title"><span class="xf-label xf-label-closed">Закрыто</span>Жалоба | TK</span><span class="xf-parts">Автор 5 · Вчера в 16:36</span></div>
+              <div class="xf-stats"><span>Ответы: <b>2</b></span><span>Просмотры: <b>64</b></span></div>
+              <div class="xf-latest"><span><span>Вчера в 19:15</span><span class="xf-name">Лидер</span></span><span class="xf-avatar" aria-hidden="true">Л</span></div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="setting">
-        <div class="setting-name"><span>Тема оформления</span><output id="theme-name"></output></div>
-        <div class="swatches" id="swatches"></div>
-      </div>
-      <div class="setting">
-        <div class="setting-name"><label for="blur">Размытие</label><output id="blur-value" for="blur">10 px</output></div>
-        <input id="blur" type="range" min="0" max="20" value="10">
-      </div>
-      <div class="setting">
-        <div class="setting-name"><span id="particles-label">Частицы</span></div>
-        <div class="choice" id="particle-choice" role="group" aria-labelledby="particles-label"></div>
       </div>
     </div>
   </section>
@@ -1787,21 +2231,26 @@ button {
     <div class="section-head reveal">
       <div>
         <h2>Как установить</h2>
-        <p>Сначала ставите менеджер скриптов Tampermonkey, потом сам BR Style. Обновления приходят через Tampermonkey.</p>
+        <p>Выберите устройство и браузер, а я покажу шаги именно для них.</p>
       </div>
-      <div class="tabs" id="install-tabs" role="tablist" aria-label="Устройство"></div>
     </div>
-    <div class="reveal" id="install-panels"></div>
-  </section>
-
-  <section class="section" id="catalog">
-    <div class="section-head reveal">
+    <div class="install-layout reveal">
+      <div class="picker">
+        <div>
+          <h3 id="device-label">Устройство</h3>
+          <div class="tabs" id="device-list" role="group" aria-labelledby="device-label"></div>
+        </div>
+        <div>
+          <h3 id="browser-label">Браузер</h3>
+          <div class="browsers" id="browser-list" role="group" aria-labelledby="browser-label"></div>
+        </div>
+        <p class="picker-note" id="browser-note"></p>
+      </div>
       <div>
-        <h2>Каталог скриптов</h2>
-        <p>Скрипты для игроков, руководства серверов и технических специалистов. Все ставятся через Tampermonkey.</p>
+        <ol class="steps" id="install-steps"></ol>
+        <p class="consent">Устанавливая скрипт, вы принимаете <a href="#terms">пользовательское соглашение</a>. Обновления приходят через Tampermonkey.</p>
       </div>
     </div>
-    <div class="catalog reveal" id="script-list"></div>
   </section>
 
   <section class="section faq" id="faq">
@@ -1834,6 +2283,18 @@ button {
   <a class="admin-entry" href="#admin">Вход для администратора</a>
 </footer>
 
+<nav class="dock" id="dock" aria-label="Быстрая навигация"></nav>
+
+<dialog class="ask" id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title">Tampermonkey уже стоит?</h2>
+  <p>Скрипт работает только через это расширение. Без него вместо установки откроется страница с кодом.</p>
+  <div class="ask-actions">
+    <a class="button button-main" id="ask-yes" target="_blank" rel="noopener">Да, установить скрипт</a>
+    <button class="button button-quiet" id="ask-no" type="button">Нет, показать шаги</button>
+  </div>
+  <p class="consent">Устанавливая скрипт, вы принимаете <a href="#terms">пользовательское соглашение</a>.</p>
+</dialog>
+
 <div class="admin" id="admin" hidden></div>
 
 <script>
@@ -1863,6 +2324,7 @@ const SITE_CONFIG = {
     },
     {
       visible: true,
+      icon: "reply",
       name: "Шаблоны для руководства и тех. специалистов",
       version: "4.8.9",
       description: "Готовые ответы по категориям и свои шаблоны. Подставляет приветствие и ник, после ответа закрывает, закрепляет или переносит тему.",
@@ -1872,6 +2334,7 @@ const SITE_CONFIG = {
     },
     {
       visible: true,
+      icon: "list",
       name: "Инструменты для логов",
       version: "1.3.0",
       description: "Меняет оформление страницы логов, показывает трейды, форматирует и копирует записи.",
@@ -1881,6 +2344,7 @@ const SITE_CONFIG = {
     },
     {
       visible: true,
+      icon: "shield",
       name: "Шаблоны ответов ЗКА+",
       version: "1.8",
       description: "Готовые ответы на форуме для руководства сервера: ГА, ЗГА, КА и ЗКА.",
@@ -2046,80 +2510,16 @@ const FEATURES = [
   }
 ];
 
-const INSTALL_GUIDES = [
-  {
-    id: "desktop",
-    label: "ПК",
-    steps: [
-      {
-        title: "Поставьте Tampermonkey",
-        text: "Откройте страницу расширения для своего браузера и добавьте его.",
-        links: [
-          ["Chrome", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"],
-          ["Edge", "https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd"],
-          ["Яндекс Браузер", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"],
-          ["Firefox", "https://addons.mozilla.org/firefox/addon/tampermonkey/"]
-        ]
-      },
-      {
-        title: "Разрешите скрипты",
-        text: "В Chrome и Edge: правый клик по значку Tampermonkey, «Управление расширением», включите пользовательские скрипты. Если такого пункта нет или у вас Яндекс Браузер, включите режим разработчика на странице расширений. В Firefox этот шаг не нужен.",
-        links: []
-      },
-      {
-        title: "Установите BR Style",
-        text: "Откройте ссылку. Tampermonkey покажет страницу скрипта, нажмите на ней «Установить».",
-        links: [["Установить скрипт", "install"]]
-      },
-      {
-        title: "Обновите форум",
-        text: "Откройте форум или перезагрузите вкладку. Оформление изменится, появится панель скрипта.",
-        links: [["Открыть форум", "https://forum.blackrussia.online/"]]
-      }
-    ]
-  },
-  {
-    id: "android",
-    label: "Android",
-    steps: [
-      {
-        title: "Выберите браузер",
-        text: "Нужен браузер с расширениями: Edge, Яндекс Браузер, Firefox или Lemur. Обычный Chrome на Android расширения не поддерживает. Kiwi тоже подойдёт, если уже стоит, но он больше не обновляется.",
-        links: [
-          ["Edge", "https://play.google.com/store/apps/details?id=com.microsoft.emmx"],
-          ["Яндекс Браузер", "https://play.google.com/store/apps/details?id=com.yandex.browser"],
-          ["Firefox", "https://play.google.com/store/apps/details?id=org.mozilla.firefox"],
-          ["Lemur", "https://play.google.com/store/apps/details?id=com.lemurbrowser.exts"]
-        ]
-      },
-      {
-        title: "Поставьте Tampermonkey",
-        text: "В Edge откройте меню, «Расширения» и нажмите «Получить» рядом с Tampermonkey. В остальных браузерах откройте в них ссылку ниже. Если скрипт потом не запускается, включите режим разработчика на странице расширений, в Firefox это не нужно.",
-        links: [
-          ["Для Firefox", "https://addons.mozilla.org/android/addon/tampermonkey/"],
-          ["Для Яндекса, Lemur и Kiwi", "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"]
-        ]
-      },
-      {
-        title: "Установите BR Style",
-        text: "В том же браузере откройте ссылку и нажмите «Установить» на странице Tampermonkey.",
-        links: [["Установить скрипт", "install"]]
-      },
-      {
-        title: "Обновите форум",
-        text: "Откройте форум в этом же браузере. Если телефон слабый, сразу выключите размытие.",
-        links: [["Открыть форум", "https://forum.blackrussia.online/"]]
-      }
-    ]
-  }
-];
-
 const DEMO_THEMES = [
   { name: "Готика", accent: "#e11d48", text: "#fb7185", ink: "#ffffff", sky: ["#14070d", "#5d1428"], far: "#35101c", near: "#14080d", particles: "snow" },
   { name: "Закат", accent: "#ff5e00", text: "#ff9a5c", ink: "#1c0a00", sky: ["#26101a", "#b04a22"], far: "#5e2720", near: "#1d0d10", particles: "none" },
   { name: "Золото", accent: "#ffc400", text: "#ffc400", ink: "#1a1400", sky: ["#12100a", "#5a4714"], far: "#352a10", near: "#141008", particles: "stars" },
   { name: "Шалфей", accent: "#4ade80", text: "#4ade80", ink: "#04170b", sky: ["#07120d", "#1d4a35"], far: "#123022", near: "#07130d", particles: "matrix" },
   { name: "Лазурь", accent: "#60a5fa", text: "#60a5fa", ink: "#04101f", sky: ["#081019", "#2a566f"], far: "#17364a", near: "#08131b", particles: "snow" },
+  { name: "Мороз", accent: "#00c8ff", text: "#5fdcff", ink: "#00151c", sky: ["#07131a", "#1d5566"], far: "#123644", near: "#06131a", particles: "snow" },
+  { name: "Сакура", accent: "#ff1f8e", text: "#ff7bbd", ink: "#1c0010", sky: ["#180a12", "#6b2145"], far: "#3a1426", near: "#16080f", particles: "none" },
+  { name: "Капучино", accent: "#d4a373", text: "#dfb68e", ink: "#1a0f06", sky: ["#120d0a", "#5a3f2c"], far: "#33241a", near: "#140d09", particles: "none" },
+  { name: "Обсидиан", accent: "#c9a86a", text: "#d8bd88", ink: "#17120a", sky: ["#0e0d0b", "#3f3524"], far: "#241f16", near: "#0f0d0a", particles: "stars" },
   { name: "Графит", accent: "#94a3b8", text: "#b6c2d3", ink: "#0b0f15", sky: ["#0c0e12", "#3a414c"], far: "#23282f", near: "#0e1013", particles: "none" }
 ];
 
@@ -2140,6 +2540,12 @@ const ICONS = {
   pen: "M4 20l1-4L16 5l3 3L8 19zM13 8l3 3",
   upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
   music: "M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z",
+  download: "M12 4v12M7 11l5 5 5-5M4 20h16",
+  help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.6a2.5 2.5 0 1 1 3.5 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01",
+  list: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  shield: "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",
+  tag: "M4 4h8l8 8-8 8-8-8zM8 8h.01",
+  devices: "M3 5h13v10H3zM7 19h5M18 9h3v10h-3z",
   chat: "M4 5h16v11H10l-5 4v-4H4z",
   swords: "M5 4l12 12M19 4L7 16M14 19l5-5M10 19l-5-5",
   coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M9 10h6",
@@ -2148,6 +2554,18 @@ const ICONS = {
   swap: "M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3",
   cloud: "M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"
 };
+
+const SCRIPT_ICONS = [
+  ["grid", "Плитка"],
+  ["reply", "Ответ"],
+  ["list", "Список"],
+  ["shield", "Щит"],
+  ["chat", "Чат"],
+  ["clock", "Часы"],
+  ["image", "Картинка"],
+  ["sliders", "Настройки"],
+  ["coin", "Монета"]
+];
 
 const CACHE_KEY = "br-style-content";
 const SESSION_KEY = "br-style-admin";
@@ -2184,7 +2602,7 @@ function createIcon(name) {
   svg.setAttribute("class", "icon");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
-  path.setAttribute("d", ICONS[name]);
+  path.setAttribute("d", ICONS[name] || ICONS.grid);
   svg.append(path);
   return svg;
 }
@@ -2208,25 +2626,28 @@ function applyConfig() {
   });
 }
 
-function setupMenu() {
-  const button = byId("menu-button");
-  const nav = byId("nav");
-  const toggle = (open) => {
-    nav.classList.toggle("open", open);
-    button.setAttribute("aria-expanded", String(open));
-  };
-  button.addEventListener("click", () => toggle(!nav.classList.contains("open")));
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) toggle(false);
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".header")) toggle(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !nav.classList.contains("open")) return;
-    toggle(false);
-    button.focus();
-  });
+const DOCK_ITEMS = [
+  ["grid", "Скрипты", "#catalog"],
+  ["image", "Темы", "#themes"],
+  ["download", "Установка", "#install"],
+  ["help", "Вопросы", "#faq"],
+  ["chat", "Беседа", "vkChat"]
+];
+
+function renderDock() {
+  byId("dock").replaceChildren(...DOCK_ITEMS.filter(([, , target]) => target.startsWith("#") || hasLink(target)).map(([icon, label, target]) => {
+    const link = target.startsWith("#") ? create("a", { href: target }) : createLink("", target, "dock-link");
+    link.append(createIcon(icon), label);
+    return link;
+  }));
+}
+
+function renderFacts() {
+  byId("hero-facts").replaceChildren(
+    create("li", {}, [createIcon("tag"), `Версия ${content.version}`]),
+    create("li", {}, [createIcon("download"), createInstallCounter(content.links.install)]),
+    create("li", {}, [createIcon("devices"), "ПК и Android"])
+  );
 }
 
 function setupTabs(tabList, panelHost, entries, renderPanel, initialIndex = 0) {
@@ -2350,16 +2771,6 @@ function renderFeatures(category) {
   }));
 }
 
-function renderGuide(guide) {
-  return create("ol", { class: "install" }, guide.steps.map((step) => {
-    const item = create("li", {}, [create("h3", { text: step.title }), create("p", { text: step.text })]);
-    if (step.links.length) {
-      item.append(create("div", { class: "links" }, step.links.map(([label, target]) => createLink(label, target))));
-    }
-    return item;
-  }));
-}
-
 const installRequests = new Map();
 
 function formatInstalls(value) {
@@ -2385,7 +2796,7 @@ function loadInstalls(url) {
 }
 
 function createInstallCounter(url) {
-  const counter = create("p", { class: "installs", hidden: "" });
+  const counter = create("span", { class: "installs", hidden: "" });
   loadInstalls(url).then((text) => {
     counter.textContent = text;
     counter.hidden = !text;
@@ -2393,39 +2804,49 @@ function createInstallCounter(url) {
   return counter;
 }
 
+function createScriptIcon(script) {
+  const holder = create("div", { class: "script-icon", "aria-hidden": "true" });
+  holder.append(script.main ? document.querySelector(".brand svg").cloneNode(true) : createIcon(script.icon));
+  return holder;
+}
+
 function renderScript(script) {
   const version = script.main ? content.version : script.version;
   const page = script.main ? content.links.greasyfork : script.page;
-  const actions = create("div", { class: "script-actions" }, [
-    createLink("Установить", script.main ? "install" : script.url, "button button-main button-small")
-  ]);
+  const installUrl = script.main ? content.links.install : script.url;
+
+  const install = createLink("Установить", installUrl, "button button-main");
+  install.setAttribute("data-install", "");
+  install.setAttribute("aria-label", `Установить ${script.name}`);
+  const actions = create("div", { class: "script-actions" }, [install]);
   if (isWebUrl(page)) actions.append(createLink("Подробнее", page));
 
-  const title = create("div", { class: "script-title" }, [create("h3", { text: script.name })]);
-  if (version) title.append(create("span", { class: "badge", text: `v${version}` }));
-  const head = create("div", {}, [title, createInstallCounter(script.main ? content.links.install : script.url)]);
-  if (script.tags.length) {
-    head.append(create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))));
-  }
+  const meta = create("div", { class: "script-meta" });
+  if (version) meta.append(create("span", { class: "badge", text: `v${version}` }));
+  meta.append(createInstallCounter(installUrl));
 
-  return create("article", { class: script.main ? "script script-main" : "script" }, [
-    head,
-    create("p", { text: script.description }),
-    actions
+  const card = create("article", { class: script.main ? "script script-main" : "script" }, [
+    create("div", { class: "script-top" }, [
+      createScriptIcon(script),
+      create("div", {}, [create("h3", { text: script.name }), meta])
+    ]),
+    create("p", { class: "script-text", text: script.description })
   ]);
+  if (script.tags.length) {
+    card.append(create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))));
+  }
+  card.append(actions);
+  return card;
 }
 
 function renderCatalog() {
   const cards = content.scripts.filter((script) => script.visible).map(renderScript);
   const soon = content.comingSoon;
   if (soon.visible) {
-    const card = create("article", { class: "script" }, [
-      create("h3", { text: soon.title }),
-      create("p", { text: soon.text })
+    const card = create("article", { class: "script script-soon" }, [
+      create("div", {}, [create("h3", { text: soon.title }), create("p", { text: soon.text })])
     ]);
-    if (hasLink("vkChat")) {
-      card.append(create("div", { class: "script-actions" }, [createLink(soon.button, "vkChat", "button button-quiet button-small")]));
-    }
+    if (hasLink("vkChat")) card.append(createLink(soon.button, "vkChat", "button button-quiet button-small"));
     cards.push(card);
   }
   byId("script-list").replaceChildren(...cards);
@@ -2448,8 +2869,13 @@ function renderTerms() {
   ])));
 }
 
+let redrawInstall = () => {};
+
 function renderContent() {
   applyConfig();
+  renderDock();
+  renderFacts();
+  redrawInstall();
   renderCatalog();
   renderFaq();
   renderTerms();
@@ -2555,10 +2981,232 @@ function createParticles(canvas) {
   };
 }
 
+function drawCity(svg) {
+  let seed = 41;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const rect = (kind, x, y, width, height, extra = "") => `<rect class="${kind}" x="${x}" y="${y}" width="${width}" height="${height}" ${extra}/>`;
+  const ground = 600;
+
+  const blocks = (kind, minHeight, spread) => {
+    let markup = "";
+    for (let x = -30; x < 1620;) {
+      const width = 70 + Math.round(random() * 90);
+      const height = minHeight + Math.round(random() * spread);
+      markup += rect(kind, x, ground - height, width + 1, height);
+      x += width;
+    }
+    return markup;
+  };
+
+  const house = (x, columns, floors) => {
+    const width = columns * 27 + 18;
+    const height = floors * 27 + 30;
+    const top = ground - height;
+    let markup = rect("near", x, top, width, height) + rect("near", x - 3, top - 5, width + 6, 7);
+    markup += rect("near", x + width * 0.3, top - 20, 26, 16) + rect("near", x + width * 0.7, top - 44, 2, 42);
+    for (let floor = 0; floor < floors; floor += 1) {
+      const y = top + 14 + floor * 27;
+      for (let column = 0; column < columns; column += 1) {
+        const left = x + 15 + column * 27;
+        const lit = random() > 0.6;
+        const tone = random() > 0.3 ? "#ffd59a" : "#ffb566";
+        markup += lit
+          ? rect("", left, y, 15, 14, `fill="${tone}" opacity="${(0.55 + random() * 0.45).toFixed(2)}"`)
+          : rect("panel", left, y, 15, 14);
+        if (column % 4 === 1) markup += rect("panel", left - 4, y + 11, 23, 9);
+      }
+    }
+    return markup;
+  };
+
+  const tree = (x, scale) => `<g class="near" transform="translate(${x} ${ground}) scale(${scale})"><path d="M-3 0L-2-52L2-52L4 0z"/><path d="M0-128C22-126 34-104 30-84C44-68 30-42 6-42C-22-40-40-58-30-80C-38-104-20-128 0-128z"/></g>`;
+
+  const lamp = (x) => `<g><path d="M${x - 5} ${ground - 146}L${x - 82} ${ground + 16}L${x + 70} ${ground + 16}z" fill="url(#lamp-light)"/><path class="street" d="M${x} ${ground + 6}V${ground - 150}q0-10 -10-10h-8v4h8q6 0 6 8V${ground + 6}z"/><rect x="${x - 26}" y="${ground - 158}" width="18" height="5" rx="2" fill="#ffe1b0"/></g>`;
+
+  let houses = "";
+  [[-20, 7, 5], [196, 5, 9], [372, 9, 5], [650, 5, 9], [828, 8, 5], [1070, 6, 9], [1262, 8, 5], [1508, 5, 9]].forEach(([x, columns, floors]) => {
+    houses += house(x, columns, floors);
+  });
+  const trees = [[180, 0.8], [356, 1], [636, 0.9], [812, 0.7], [1056, 1], [1246, 0.8], [1494, 0.95]].map(([x, scale]) => tree(x, scale)).join("");
+  const lamps = [90, 500, 780, 990, 1180, 1420].map(lamp).join("");
+  const marks = Array.from({ length: 17 }, (_, index) => rect("mark", index * 98 - 10, 654, 50, 4)).join("");
+
+  svg.innerHTML = `<defs><linearGradient id="lamp-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdca6" stop-opacity="0.17"/><stop offset="1" stop-color="#ffdca6" stop-opacity="0"/></linearGradient></defs>
+    <circle class="moon" cx="1240" cy="170" r="42"/>
+    ${blocks("far", 230, 130)}${blocks("mid", 150, 110)}${houses}${trees}
+    ${rect("street", 0, ground, 1600, 100)}
+    <path class="snow" d="M0 ${ground}Q90 ${ground - 13} 200 ${ground - 3}T420 ${ground - 2}T660 ${ground - 5}T900 ${ground - 1}T1160 ${ground - 6}T1390 ${ground - 2}T1600 ${ground - 4}V${ground + 11}H0z"/>
+    ${lamps}${marks}`;
+}
+
+const CAR_MARKUP = (color, id) => `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#ffe9c2" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe9c2" stop-opacity="0"/></linearGradient></defs>
+  <path d="M141 23L236 12V46L141 31z" fill="url(#${id})"/>
+  <path d="M5 31V21q0-4 5-4l24-2L46 5q3-3 8-3h32q6 0 9 3l13 11 27 3q7 1 7 7v5q0 3-4 3H9q-4 0-4-3z" fill="${color}"/>
+  <path d="M41 15l9-8q2-2 5-2h13v10zM72 5h13q4 0 6 2l9 8H72z" fill="#0b1018"/>
+  <path d="M6 25h135" stroke="#000" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M5 20h6v5H5z" fill="#ff4d4d"/><path d="M136 21h6v6h-6z" fill="#fff1d0"/>
+  <g fill="#06070a"><circle cx="32" cy="34" r="9"/><circle cx="112" cy="34" r="9"/></g>
+  <g fill="#8b93a5"><circle cx="32" cy="34" r="4"/><circle cx="112" cy="34" r="4"/></g>`;
+
+function setupHero() {
+  const hero = byId("top");
+  drawCity(byId("city"));
+  hero.querySelector(".car:not(.car-back)").innerHTML = CAR_MARKUP("#b3183b", "beam-one");
+  hero.querySelector(".car-back").innerHTML = CAR_MARKUP("#59637a", "beam-two");
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("hero-paused", !entry.isIntersecting);
+  }).observe(hero);
+}
+
+const TAMPERMONKEY_CHROME = "https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo";
+const FORUM_URL = "https://forum.blackrussia.online/";
+const ALLOW_SCRIPTS = "Нажмите правой кнопкой на значок Tampermonkey, выберите «Управление расширением» и включите пользовательские скрипты. Если такого пункта нет, включите режим разработчика на странице расширений.";
+const DEVELOPER_MODE = "Откройте страницу расширений и включите режим разработчика. Без него Tampermonkey может не запускать скрипты.";
+const PLAY = "https://play.google.com/store/apps/details?id=";
+
+const INSTALL_GUIDES = [
+  {
+    id: "desktop",
+    label: "ПК",
+    note: "Подходит для Windows, macOS и Linux.",
+    browsers: [
+      { id: "chrome", label: "Chrome", extension: TAMPERMONKEY_CHROME, allow: ALLOW_SCRIPTS },
+      { id: "edge", label: "Edge", extension: "https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd", allow: ALLOW_SCRIPTS },
+      { id: "yandex", label: "Яндекс Браузер", extension: TAMPERMONKEY_CHROME, allow: DEVELOPER_MODE },
+      { id: "firefox", label: "Firefox", extension: "https://addons.mozilla.org/firefox/addon/tampermonkey/" }
+    ]
+  },
+  {
+    id: "android",
+    label: "Android",
+    note: "Обычный Chrome на Android расширения не поддерживает, нужен один из этих браузеров.",
+    browsers: [
+      { id: "edge", label: "Edge", app: `${PLAY}com.microsoft.emmx`, extensionText: "Откройте меню Edge, «Расширения» и нажмите «Получить» рядом с Tampermonkey.", allow: DEVELOPER_MODE, allowOptional: true },
+      { id: "yandex", label: "Яндекс Браузер", app: `${PLAY}com.yandex.browser`, extension: TAMPERMONKEY_CHROME, allow: DEVELOPER_MODE, allowOptional: true },
+      { id: "firefox", label: "Firefox", app: `${PLAY}org.mozilla.firefox`, extension: "https://addons.mozilla.org/android/addon/tampermonkey/" },
+      { id: "lemur", label: "Lemur", app: `${PLAY}com.lemurbrowser.exts`, extension: TAMPERMONKEY_CHROME, allow: DEVELOPER_MODE, allowOptional: true },
+      { id: "kiwi", label: "Kiwi", appText: "Kiwi больше не обновляется. Он подойдёт, если уже стоит на телефоне, иначе выберите другой браузер.", extension: TAMPERMONKEY_CHROME, allow: DEVELOPER_MODE, allowOptional: true }
+    ]
+  }
+];
+
+function getInstallSteps(browser) {
+  const steps = [];
+  if (browser.app) {
+    steps.push({ title: `Установите ${browser.label}`, text: "Если он уже стоит, переходите к следующему шагу.", action: ["Google Play", browser.app] });
+  }
+  if (browser.appText) steps.push({ title: "Откройте Kiwi", text: browser.appText });
+  steps.push({
+    title: "Поставьте Tampermonkey",
+    text: browser.extensionText || `Откройте страницу расширения в ${browser.label} и добавьте его в браузер.`,
+    action: browser.extension && ["Открыть", browser.extension]
+  });
+  if (browser.allow) {
+    steps.push({ title: browser.allowOptional ? "Если скрипт не запускается" : "Разрешите скрипты", text: browser.allow, last: browser.allowOptional });
+  }
+  steps.push({ title: "Установите BR Style", text: "Tampermonkey покажет страницу скрипта. Нажмите на ней «Установить».", action: ["Установить", "install"], main: true });
+  steps.push({ title: "Откройте форум", text: "Если он уже открыт, обновите вкладку. Оформление изменится, появится панель скрипта.", action: ["На форум", FORUM_URL] });
+  return steps.sort((first, second) => Number(Boolean(first.last)) - Number(Boolean(second.last)));
+}
+
+function detectBrowser() {
+  const agent = navigator.userAgent;
+  const device = /Android/i.test(agent) ? 1 : 0;
+  const known = [["yandex", /YaBrowser/i], ["edge", /EdgA?\//i], ["firefox", /Firefox/i]].find(([, pattern]) => pattern.test(agent));
+  return { device, browser: known ? known[0] : INSTALL_GUIDES[device].browsers[0].id };
+}
+
+function setupInstall() {
+  const detected = detectBrowser();
+  const state = { device: detected.device, browser: detected.browser };
+
+  const deviceButtons = INSTALL_GUIDES.map((guide, index) => {
+    const button = create("button", { type: "button", id: `device-${guide.id}`, text: guide.label });
+    button.addEventListener("click", () => {
+      state.device = index;
+      if (!guide.browsers.some((browser) => browser.id === state.browser)) state.browser = guide.browsers[0].id;
+      draw();
+    });
+    return button;
+  });
+
+  const draw = () => {
+    const guide = INSTALL_GUIDES[state.device];
+    const browser = guide.browsers.find((entry) => entry.id === state.browser);
+    deviceButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === state.device)));
+    byId("browser-note").textContent = guide.note;
+    byId("browser-list").replaceChildren(...guide.browsers.map((entry) => {
+      const button = create("button", { type: "button", "aria-pressed": String(entry === browser), "data-browser": entry.id, text: entry.label });
+      button.addEventListener("click", () => {
+        state.browser = entry.id;
+        draw();
+        byId("browser-list").querySelector(`[data-browser="${entry.id}"]`).focus({ preventScroll: true });
+      });
+      return button;
+    }));
+    byId("install-steps").replaceChildren(...getInstallSteps(browser).map((step) => {
+      const item = create("li", {}, [create("div", {}, [create("h3", { text: step.title }), create("p", { text: step.text })])]);
+      if (step.action) item.append(createLink(step.action[0], step.action[1], `button button-small ${step.main ? "button-main" : "button-quiet"}`));
+      return item;
+    }));
+  };
+
+  byId("device-list").append(...deviceButtons);
+  draw();
+  return draw;
+}
+
+const TAMPERMONKEY_KEY = "br-style-tampermonkey";
+
+function setupInstallDialog() {
+  const dialog = byId("ask");
+  const confirm = byId("ask-yes");
+  const remember = {
+    read() {
+      try {
+        return localStorage.getItem(TAMPERMONKEY_KEY) === "yes";
+      } catch {
+        return false;
+      }
+    },
+    write() {
+      try {
+        localStorage.setItem(TAMPERMONKEY_KEY, "yes");
+      } catch {
+        return;
+      }
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-install]");
+    if (!link || remember.read() || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    confirm.href = link.href;
+    dialog.showModal();
+  });
+  confirm.addEventListener("click", () => {
+    remember.write();
+    dialog.close();
+  });
+  byId("ask-no").addEventListener("click", () => {
+    dialog.close();
+    location.hash = "";
+    location.hash = "#install";
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.closest('a[href="#terms"]')) dialog.close();
+  });
+}
+
 function setupDemo() {
   const demo = byId("demo");
   const blur = byId("blur");
-  const setParticles = createParticles(byId("particles"));
+  const canvases = [createParticles(byId("particles")), createParticles(byId("sky"))];
+  const setParticles = (mode, color) => canvases.forEach((update) => update(mode, color));
   let theme = DEMO_THEMES[0];
 
   drawScene(demo.querySelector("[data-scene]"));
@@ -2573,8 +3221,7 @@ function setupDemo() {
     const button = create("button", {
       class: "swatch",
       type: "button",
-      title: entry.name,
-      "aria-label": `Тема «${entry.name}»`,
+      text: entry.name,
       style: `--a:${entry.accent};--b:${entry.sky[1]}`
     });
     button.addEventListener("click", () => selectTheme(entry));
@@ -2597,7 +3244,7 @@ function setupDemo() {
       "--far": next.far,
       "--near": next.near
     };
-    Object.entries(values).forEach(([key, value]) => demo.style.setProperty(key, value));
+    Object.entries(values).forEach(([key, value]) => document.documentElement.style.setProperty(key, value));
     themeButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(DEMO_THEMES[index] === next)));
     byId("theme-name").textContent = next.name;
     selectMode(next.particles);
@@ -2609,7 +3256,17 @@ function setupDemo() {
     byId("blur-value").textContent = `${blur.value} px`;
   };
 
+  const viewButtons = [["ПК", false], ["Телефон", true]].map(([label, phone]) => {
+    const button = create("button", { type: "button", text: label, "aria-pressed": String(!phone) });
+    button.addEventListener("click", () => {
+      byId("preview").classList.toggle("preview-phone", phone);
+      viewButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    });
+    return button;
+  });
+
   blur.addEventListener("input", updateBlur);
+  byId("view-choice").append(...viewButtons);
   byId("swatches").append(...themeButtons);
   byId("particle-choice").append(...modeButtons);
   updateBlur();
@@ -2629,15 +3286,17 @@ function setupReveal() {
 }
 
 function setupSectionHighlight() {
-  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const selector = '.nav a[href^="#"], .dock a[href^="#"]';
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      const link = links.find((item) => item.hash === `#${entry.target.id}`);
-      if (entry.isIntersecting) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
+      document.querySelectorAll(selector).forEach((link) => {
+        if (link.hash !== `#${entry.target.id}`) return;
+        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
     });
   }, { rootMargin: "-45% 0px -54% 0px" });
-  links.forEach((link) => observer.observe(document.querySelector(link.hash)));
+  document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
 }
 
 function normalizeContent(source) {
@@ -2656,6 +3315,7 @@ function normalizeContent(source) {
     scripts: list(data.scripts, base.scripts).map((script) => ({
       main: script.main === true,
       visible: script.visible !== false,
+      icon: text(script.icon, "grid"),
       name: text(script.name),
       version: text(script.version),
       description: text(script.description),
@@ -2932,9 +3592,10 @@ function setupAdmin() {
           addLabel: "Добавить скрипт",
           title: (script) => script.name || "Новый скрипт",
           note: (script) => (script.visible ? (script.main ? "главный" : script.version) : "скрыт"),
-          create: () => ({ main: false, visible: true, name: "", version: "", description: "", tags: [], url: "", page: "" }),
+          create: () => ({ main: false, visible: true, icon: "grid", name: "", version: "", description: "", tags: [], url: "", page: "" }),
           fields: (script) => [
             checkbox("Показывать на сайте", script.visible, (value) => { script.visible = value; }),
+            ...(script.main ? [] : [select("Иконка", script.icon, SCRIPT_ICONS, (value) => { script.icon = value; })]),
             field("Название", script.name, (value) => { script.name = value; }, { rule: "required" }),
             field("Описание", script.description, (value) => { script.description = value; }, { multiline: true }),
             field("Теги", script.tags.join(", "), (value) => { script.tags = value.split(",").map((tag) => tag.trim()).filter(Boolean); }, { hint: "Через запятую" }),
@@ -3179,9 +3840,10 @@ function setupTerms(siteTitle) {
 }
 
 loadContent();
-setupMenu();
 setupTabs(byId("feature-tabs"), byId("feature-panels"), FEATURES, renderFeatures);
-setupTabs(byId("install-tabs"), byId("install-panels"), INSTALL_GUIDES, renderGuide, /Android/i.test(navigator.userAgent) ? 1 : 0);
+redrawInstall = setupInstall();
+setupInstallDialog();
+setupHero();
 setupDemo();
 setupReveal();
 setupSectionHighlight();
