@@ -1033,6 +1033,13 @@ button {
   font-size: 13px;
 }
 
+.installs {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .script-actions {
   display: flex;
   align-items: center;
@@ -2351,6 +2358,39 @@ function renderGuide(guide) {
   }));
 }
 
+const installRequests = new Map();
+
+function formatInstalls(value) {
+  const match = /^([\d.]+)([kM]?)$/.exec(String(value));
+  if (!match) return "";
+  const [, number, unit] = match;
+  const units = { k: "тыс.", M: "млн" };
+  if (unit) return `Около ${number.replace(".", ",")} ${units[unit]} установок`;
+  const word = { one: "установка", few: "установки" }[new Intl.PluralRules("ru").select(Number(number))] || "установок";
+  return `${number} ${word}`;
+}
+
+function loadInstalls(url) {
+  const id = /\/scripts\/(\d+)/.exec(url || "")?.[1];
+  if (!id) return Promise.resolve("");
+  if (!installRequests.has(id)) {
+    installRequests.set(id, fetch(`https://img.shields.io/greasyfork/dt/${id}.json`)
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((data) => formatInstalls(data.value))
+      .catch(() => ""));
+  }
+  return installRequests.get(id);
+}
+
+function createInstallCounter(url) {
+  const counter = create("p", { class: "installs", hidden: "" });
+  loadInstalls(url).then((text) => {
+    counter.textContent = text;
+    counter.hidden = !text;
+  });
+  return counter;
+}
+
 function renderScript(script) {
   const version = script.main ? content.version : script.version;
   const page = script.main ? content.links.greasyfork : script.page;
@@ -2361,7 +2401,7 @@ function renderScript(script) {
 
   const title = create("div", { class: "script-title" }, [create("h3", { text: script.name })]);
   if (version) title.append(create("span", { class: "badge", text: `v${version}` }));
-  const head = create("div", {}, [title]);
+  const head = create("div", {}, [title, createInstallCounter(script.main ? content.links.install : script.url)]);
   if (script.tags.length) {
     head.append(create("ul", { class: "tags", "aria-label": "Теги" }, script.tags.map((tag) => create("li", { text: tag }))));
   }
